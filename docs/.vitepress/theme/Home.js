@@ -202,7 +202,8 @@ export default {
           ])
         : null
 
-      const hasStories = !(lang.value && lang.value.startsWith('en'))
+      const hasStories = true // сторис есть в обеих версиях; язык текстов передаём ленте
+      const stLang = lang.value && lang.value.startsWith('en') ? 'en' : 'ru'
       const hero = h('header', { class: 'amz-home__hero' }, [
           h('h1', { class: 'amz-home__title' }, t.title),
           h('p', { class: 'amz-home__lead' }, t.lead),
@@ -228,7 +229,7 @@ export default {
         ])
       const home = h('div', { class: ['amz-home', hasStories ? 'has-stories' : null] }, [
         hero,
-        hasStories ? h(AmzStories, { mode: 'strip' }) : null,
+        hasStories ? h(AmzStories, { mode: 'strip', lang: stLang }) : null,
         paths,
         tiles.length ? h('div', { class: 'amz-home__tiles' }, tiles.map(tile)) : null,
         h('aside', { class: 'amz-home__help' }, [
@@ -248,7 +249,7 @@ export default {
         ])
       ])
       // Wiki Stories: справа на широких экранах (rail), лента под поиском на узких (strip)
-      return hasStories ? h('div', { class: 'amz-home-wrap' }, [home, h(AmzStories, { mode: 'rail' })]) : home
+      return hasStories ? h('div', { class: 'amz-home-wrap' }, [home, h(AmzStories, { mode: 'rail', lang: stLang })]) : home
     }
   }
 }

@@ -14,7 +14,14 @@ const state = reactive({ story: 0, slide: 0, p: 0, hold: false, open: false, whe
 let raf = 0
 let last = 0
 
-const list = () => STORIES.ru
+// Язык историй задаёт главная (Home.js): ru или en. Оба экземпляра ленты делят его.
+const L = reactive({ lang: 'ru' })
+const UI = {
+  ru: { close: 'Закрыть', role: 'сторис', pause: 'пауза', watchAria: 'Смотреть: ', watch: 'Смотреть', feed: 'Новостная лента', prev: 'Назад', next: 'Дальше' },
+  en: { close: 'Close', role: 'story', pause: 'pause', watchAria: 'Watch: ', watch: 'Watch', feed: 'News feed', prev: 'Previous', next: 'Next' }
+}
+const T = () => UI[L.lang] || UI.ru
+const list = () => STORIES[L.lang] || STORIES.ru
 const N = () => list().length
 const slidesOf = (i) => list()[i].slides
 
@@ -114,11 +121,11 @@ function phone() {
     go(e.clientX - r.left < r.width * 0.35 ? state.slide - 1 : state.slide + 1)
   }
   return h('div', { class: 'amz-st-phone' }, [
-    h('button', { type: 'button', class: 'amz-st-x', 'aria-label': 'Закрыть', onClick: close }, '✕'),
+    h('button', { type: 'button', class: 'amz-st-x', 'aria-label': T().close, onClick: close }, '✕'),
     h('div', {
       class: ['amz-st', state.hold ? 'is-paused' : null],
       role: 'region',
-      'aria-roledescription': 'сторис',
+      'aria-roledescription': T().role,
       'aria-label': st.title,
       onPointerdown: down,
       onPointerup: up,
@@ -133,7 +140,7 @@ function phone() {
         h('span', { class: 'av' }, 'W'),
         h('span', null, ['Wiki Stories', h('br'), h('small', null, st.who)]),
         h('span', { class: 'sp' }),
-        h('span', { class: 'pz' }, '❚❚ пауза')
+        h('span', { class: 'pz' }, '❚❚ ' + T().pause)
       ]),
       h('div', { key: st.id + ':' + state.slide, class: ['slide', 'on', cls], innerHTML: html })
     ])
@@ -148,25 +155,27 @@ function card(st, i, onPick, pos) {
     class: ['amz-st-card', st.grad, state.seen[st.id] ? 'is-seen' : null],
     'data-pos': pos,
     tabindex: pos === undefined || Math.abs(pos) <= 1 ? null : -1,
-    'aria-label': 'Смотреть: ' + st.title,
+    'aria-label': T().watchAria + st.title,
     onClick: () => onPick(i)
   }, [
     h('span', { class: 'pr' }, [h('i', { style: { width: prog * 100 + '%' } })]),
     h('span', { class: 'e', 'aria-hidden': 'true' }, st.emoji),
-    h('span', { class: 'bt' }, [h('b', null, st.title), h('span', { class: 'go' }, '▶ Смотреть')])
+    h('span', { class: 'bt' }, [h('b', null, st.title), h('span', { class: 'go' }, '▶ ' + T().watch)])
   ])
 }
 
 const head = () =>
   h('div', { class: 'amz-st-head' }, [
     h('span', { class: 'ring', 'aria-hidden': 'true' }, [h('span', null, 'W')]),
-    h('div', null, [h('b', null, 'Wiki Stories'), h('span', null, 'Новостная лента')])
+    h('div', null, [h('b', null, 'Wiki Stories'), h('span', null, T().feed)])
   ])
 
 export default {
   name: 'AmzStories',
-  props: { mode: { type: String, default: 'strip' } },
+  props: { mode: { type: String, default: 'strip' }, lang: { type: String, default: 'ru' } },
   setup(props) {
+    // язык истории: при смене языка закрываем открытую историю и начинаем с первой
+    if (L.lang !== props.lang) { L.lang = props.lang; state.open = false; state.story = 0; state.slide = 0; state.p = 0 }
     const spacer = ref(0)
     const carH = ref(0)
     const ready = ref(false) // место колонки посчитано — можно показывать (до этого она скрыта)
@@ -252,8 +261,8 @@ export default {
             head(),
             h('div', { class: 'amz-st-stage' }, [
               ...list().map((st, i) => card(st, i, pickRail, pos(i))),
-              h('button', { type: 'button', class: 'amz-st-arr l', 'aria-label': 'Назад', onClick: () => step(-1) }, '‹'),
-              h('button', { type: 'button', class: 'amz-st-arr r', 'aria-label': 'Дальше', onClick: () => step(1) }, '›')
+              h('button', { type: 'button', class: 'amz-st-arr l', 'aria-label': T().prev, onClick: () => step(-1) }, '‹'),
+              h('button', { type: 'button', class: 'amz-st-arr r', 'aria-label': T().next, onClick: () => step(1) }, '›')
             ]),
             h('div', { class: 'amz-st-dots', 'aria-hidden': 'true' }, list().map((_, k) => h('i', { class: k === state.story ? 'on' : null })))
           ])
