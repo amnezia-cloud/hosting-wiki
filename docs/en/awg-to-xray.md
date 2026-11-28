@@ -14,7 +14,7 @@ If AWG no longer connects or the connection hangs, the cause is most likely the 
 The fix is to move the server to **XRay (VLESS + Reality)**: it runs over **TCP + TLS** and looks to the ISP like an ordinary HTTPS connection to a large website.
 
 ::: tip In short
-**Port** `443` · **SNI** — a large foreign website reachable from Russia (or your own domain) · **Fingerprint** — `firefox`
+**Port** `443` · **SNI** — a large foreign website for a quick start, ideally a subnet neighbour found with the scanner (or your own domain) · **Fingerprint** — `firefox`
 :::
 
 ## Symptoms {#symptoms}
@@ -62,8 +62,17 @@ Pick a domain that meets three criteria:
 | Option | Example | Masking |
 | --- | --- | --- |
 | 🥇 **Your own domain (Self-SNI)** | `mysite.duckdns.org` | **best** — the IP, domain and certificate all match |
-| 🥈 A large foreign website | `www.nvidia.com`, `www.rolex.com` | good, works for most users |
+| 🥈 **A neighbour in your subnet** (found by the scanner) | a site from the same subnet as your server | **very good** — the domain and the IP come from the same network and look natural |
+| 🥉 A large foreign website | `www.nvidia.com`, `www.rolex.com` | good enough to get started quickly |
 | ❌ A Russian website | `ya.ru`, `2gis.ru` | poor — do not use |
+
+::: info A large site will do, but a scanner finds a better one
+A large site is the quickest way to get XRay running, and it is often enough. But it is more reliable to use a domain that lives in the same subnet as your server: then the domain and the IP look natural together. The **RealiTLScanner** tool finds such domains.
+
+- **Where to download:** the release for your system at **[github.com/XTLS/RealiTLScanner/releases](https://github.com/XTLS/RealiTLScanner/releases)** (for example, `RealiTLScanner-windows-amd64.exe`).
+- **How to run it:** step by step in **[XRay: the masking domain](/en/xray-tuning#domain)**.
+- Run the scanner **from your own computer**, not from the server: the hosting may treat it as a network scan.
+:::
 
 ::: tip The best option is Self-SNI
 With someone else's domain there is always a mismatch: the domain points to one IP while the traffic goes to another. If you run your own domain and a decoy site on the server, there is no mismatch at all — an observer sees a domain that really lives on this IP and serves its own certificate.
