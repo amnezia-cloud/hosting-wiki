@@ -799,6 +799,7 @@ a.amz-crumbs__link:hover,
   border: none;
   border-right: 1px solid var(--vp-c-divider);
 }
+.amz-tslider { display: none; }
 
 /* --------------------------------------------------------------------------
    11. ГЛАВНАЯ (theme/Home.js): заголовок, ссылки, поиск, плитки, поддержка
@@ -1507,8 +1508,63 @@ html {
     margin: 16px 0;
     border-radius: 10px;
   }
+  /* Таблицы на телефоне: прокручиваются внутри карточки, а не вылезают за её край
+     (на компьютере остаётся display: table из раздела «Таблицы»). Под таблицей,
+     которая не помещается, появляется ползунок (theme/index.js, setupTableSliders). */
   .vp-doc table {
     font-size: 0.82rem;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vp-doc table code {
+    overflow-wrap: anywhere;
+  }
+  .amz-tslider.is-on {
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin: -8px 0 18px;
+    padding: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .amz-tslider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--vp-c-divider);
+  }
+  .amz-tslider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 52px;
+    height: 20px;
+    margin-top: -7px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--vp-c-brand-1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .amz-tslider::-moz-range-track {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--vp-c-divider);
+  }
+  .amz-tslider::-moz-range-thumb {
+    width: 52px;
+    height: 20px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--vp-c-brand-1);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .amz-tslider:focus-visible {
+    outline: 2px solid var(--vp-c-brand-1);
+    outline-offset: 2px;
   }
   .amz-help {
     grid-template-columns: 1fr;

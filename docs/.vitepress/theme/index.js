@@ -80,6 +80,55 @@ function setupFooterOverlap() {
   schedule()
 }
 
+// Таблица, которая не помещается на телефоне, прокручивается пальцем, а под ней
+// появляется ползунок: он двигает таблицу и сам движется при её прокрутке.
+// Стили — в custom.css (.amz-tslider), показывается только на узких экранах.
+function setupTableSliders() {
+  let frame = 0
+  const en = document.documentElement.lang.startsWith('en')
+
+  const update = (table, slider) => {
+    const max = table.scrollWidth - table.clientWidth
+    const on = max > 2
+    slider.classList.toggle('is-on', on)
+    if (on) {
+      slider.max = String(max)
+      slider.value = String(table.scrollLeft)
+    }
+  }
+
+  const scan = () => {
+    frame = 0
+    document.querySelectorAll('.vp-doc table').forEach((table) => {
+      let slider = table.nextElementSibling
+      if (!(slider && slider.classList.contains('amz-tslider'))) {
+        // Ползунок создаём только для таблицы, которая действительно не помещается.
+        if (table.scrollWidth - table.clientWidth <= 2) return
+        slider = document.createElement('input')
+        slider.type = 'range'
+        slider.min = '0'
+        slider.step = '1'
+        slider.className = 'amz-tslider'
+        slider.setAttribute('aria-label', en ? 'Scroll the table' : 'Прокрутка таблицы')
+        slider.addEventListener('input', () => { table.scrollLeft = Number(slider.value) })
+        table.addEventListener('scroll', () => { slider.value = String(table.scrollLeft) }, { passive: true })
+        table.insertAdjacentElement('afterend', slider)
+      }
+      update(table, slider)
+    })
+  }
+  const schedule = () => {
+    if (!frame) frame = requestAnimationFrame(scan)
+  }
+
+  window.addEventListener('resize', schedule)
+  window.addEventListener('load', schedule)
+  // Смена страницы и загрузка шрифтов меняют размеры контента.
+  new ResizeObserver(schedule).observe(document.body)
+  schedule()
+  return schedule
+}
+
 export default {
   extends: DefaultTheme,
   Layout: () =>
@@ -96,7 +145,7 @@ export default {
       // Футер на всю ширину страницы, поверх нижнего края сайдбара.
       'layout-bottom': () => h(Footer)
     }),
-  enhanceApp({ app }) {
+  enhanceApp({ app, router }) {
     // Лента новостей: <NewsCarousel /> доступен в любой markdown-странице.
     // Сама страница новостей сейчас исключена из сборки (srcExclude в config.mjs).
     app.component('NewsCarousel', NewsCarousel)
@@ -114,6 +163,13 @@ export default {
     if (!import.meta.env.SSR) {
       setupHeadingLinks()
       setupFooterOverlap()
+      const scanTables = setupTableSliders()
+      // После перехода на другую страницу таблицы появляются чуть позже.
+      const prev = router.onAfterRouteChanged
+      router.onAfterRouteChanged = (to) => {
+        if (prev) prev(to)
+        setTimeout(scanTables, 150)
+      }
     }
   }
 }
