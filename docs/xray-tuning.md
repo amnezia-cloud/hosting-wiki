@@ -141,39 +141,55 @@ docker restart amnezia-xray && docker exec amnezia-xray xray -version
 
 1.  Проверьте версию ядра и при необходимости обновите — раздел **[Обновление ядра](#core-update)**.
 2.  Пройдите **[проверку домена](#verify)**: он мог перестать отвечать, сменить сертификат или уехать за CDN.
-3.  Если проверки пройдены — **смените fingerprint с `chrome` на `firefox`** на клиенте. Это помогает чаще всего, а как именно менять — зависит от формата ключа, см. следующий раздел.
+3.  Если проверки пройдены — **смените fingerprint с `chrome` на `firefox`** на клиенте. Это помогает чаще всего. Как это сделать — в **[следующем разделе](#fingerprint)**.
 
 ## Смена fingerprint с chrome на firefox {#fingerprint}
 
-Правка одна и та же — слово `chrome` меняется на `firefox`, — но искать его нужно в разных местах.
+AmneziaVPN по умолчанию ставит `chrome`, а его у части сетей блокируют, поэтому нужен `firefox`.
 
-### Оригинальный формат XRay (файл `.json`) {#fp-json}
+### В приложении {#fp-app}
 
-Откройте файл текстовым редактором, найдите строку `"fingerprint": "chrome",`, замените `chrome` на `firefox`, сохраните и загрузите файл в AmneziaVPN.
+Так меняют, если сервер ваш. Номера в шагах совпадают с номерами на скриншотах.
 
-### Ссылка `vless://` {#fp-vless}
+1.  Откройте настройки протокола **XRay** на своём сервере и нажмите **«XRay настройки сервера»** (**1**).
+2.  Нажмите **«Security»** (**2**): там должен быть выбран **Reality**.
+3.  В поле **«Fingerprint»** вместо `chrome` выберите **`firefox`** (**3**).
+4.  Нажмите **«Сохранить»** (**4**).
 
-Самый простой случай: это обычная строка. Найдите в ней кусок `fp=chrome`, замените на `fp=firefox` и добавьте новую ссылку в приложение.
+<div class="fp-row">
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-1.webp" alt="Экран «XRay настройки»: пункт «XRay настройки сервера» обведён и помечен цифрой 1" width="375" height="679" loading="lazy"><figcaption><b>1.</b> Откройте «XRay настройки сервера».</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-2.webp" alt="Экран «Настройки XRay VLESS»: пункт «Security» обведён и помечен цифрой 2" width="380" height="680" loading="lazy"><figcaption><b>2.</b> Откройте «Security».</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3a.webp" alt="Экран Security: в поле Fingerprint по умолчанию стоит chrome, поле обведено и помечено цифрой 3" width="379" height="678" loading="lazy"><figcaption><b>3.</b> По умолчанию стоит <code>chrome</code>.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3b.webp" alt="Экран Security: в поле Fingerprint выбран firefox, кнопка «Сохранить» обведена и помечена цифрой 4" width="378" height="680" loading="lazy"><figcaption><b>3–4.</b> Выберите <code>firefox</code> и нажмите «Сохранить».</figcaption></figure>
+</div>
 
-### Ключ AmneziaVPN (`vpn://`) {#fp-vpn}
+:::: details Альтернативные методы замены fingerprint
+Если сервер не ваш или нужно поправить уже выданный доступ, слово `chrome` меняют прямо в ключе. Правка одна и та же — слово `chrome` меняется на `firefox`, — но искать его нужно в разных местах.
 
-Ключ `vpn://` — это упакованный конфиг, вручную его не отредактировать. Есть два способа.
+**Оригинальный формат XRay (файл `.json`).** Откройте файл текстовым редактором, найдите строку `"fingerprint": "chrome",`, замените `chrome` на `firefox`, сохраните и загрузите файл в AmneziaVPN.
 
-**Способ 1 — только Windows.** Скачайте официальный декодер [amnezia-vpn/config-decoder](https://github.com/amnezia-vpn/config-decoder/releases) (файл `cfgview.exe`) и запустите его.
+**Ссылка `vless://`.** Самый простой случай: это обычная строка. Найдите в ней кусок `fp=chrome`, замените на `fp=firefox` и добавьте новую ссылку в приложение.
+
+**Ключ AmneziaVPN (`vpn://`).** Ключ `vpn://` — это упакованный конфиг, вручную его не отредактировать. Есть два способа.
+
+*Способ 1 — только Windows.* Скачайте официальный декодер [amnezia-vpn/config-decoder](https://github.com/amnezia-vpn/config-decoder/releases) (файл `cfgview.exe`) и запустите его.
 
 1.  В верхнее поле вставьте ссылку вида `vpn://` — внизу появится расшифровка.
 2.  Найдите в расшифровке `"fingerprint\": \"chrome\"` и замените `chrome` на `firefox`.
 3.  Ссылка `vpn://` в верхнем поле изменится сама — добавьте её в AmneziaVPN.
 
-**Способ 2 — универсальный, работает везде.** Откройте **[architect.vai-rice.space/mergekeys](https://architect.vai-rice.space/mergekeys)**.
+*Способ 2 — универсальный, работает везде.* Откройте **[architect.vai-rice.space/mergekeys](https://architect.vai-rice.space/mergekeys)**.
 
 1.  Вставьте свой ключ `vpn://` и нажмите кнопку **JSON**.
 2.  В строке `"last_config"` найдите `"fingerprint\": \"chrome\"` и замените `chrome` на `firefox`.
 3.  Экспортируйте изменённый `vpn://` — он скопируется в буфер обмена. Добавьте его в AmneziaVPN.
 
-### Панель 3X-UI {#fp-3x-ui}
+::: warning Сторонний сайт
+В ключе `vpn://` лежат данные доступа к вашему серверу. Вставляйте его на чужой сайт, только если доверяете ему.
+:::
 
-Здесь fingerprint называется полем **uTLS** — в настройках Inbound, на вкладке Reality.
+**Панель 3X-UI.** Здесь fingerprint называется полем **uTLS** — в настройках Inbound, на вкладке Reality.
+::::
 
 ## В приложении виден только первый пользователь {#one-user}
 
@@ -189,3 +205,12 @@ docker restart amnezia-xray && docker exec amnezia-xray xray -version
 ## Источники {#sources}
 
 Материал этой страницы взят из **[инструкций Shidla — «Протокол XRay»](https://gitlab.com/ShidlaSGC/amn-instructions/)** — спасибо за собранный и проверенный материал.
+
+<style>
+/* Скриншоты настройки fingerprint (только эта страница) */
+.fp-row{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:14px 18px;margin:16px 0 22px}
+@media (max-width:640px){.fp-row{grid-template-columns:minmax(0,320px)}}
+.fp-shot{margin:0}
+.fp-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.28))}
+.fp-shot figcaption{font-size:13px;color:var(--vp-c-text-2);margin-top:8px;line-height:1.45}
+</style>

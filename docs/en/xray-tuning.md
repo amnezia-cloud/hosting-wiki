@@ -141,39 +141,55 @@ docker restart amnezia-xray && docker exec amnezia-xray xray -version
 
 1.  Check the core version and update it if needed — see **[Updating the core](#core-update)**.
 2.  Re-run the **[domain verification](#verify)**: it may have gone offline, changed its certificate, or moved behind a CDN.
-3.  If the checks pass, **switch the fingerprint from `chrome` to `firefox`** on the client. This helps most often; how exactly you do it depends on the key format — see the next section.
+3.  If the checks pass, **switch the fingerprint from `chrome` to `firefox`** on the client. This helps most often. How to do it — in the **[next section](#fingerprint)**.
 
 ## Switching the fingerprint from chrome to firefox {#fingerprint}
 
-The edit is always the same — the word `chrome` becomes `firefox` — but where you find it differs.
+AmneziaVPN sets `chrome` by default, and some networks block it, so you need `firefox`.
 
-### Native XRay format (a `.json` file) {#fp-json}
+### In the app {#fp-app}
 
-Open the file in a text editor, find the line `"fingerprint": "chrome",`, replace `chrome` with `firefox`, save, and load the file into AmneziaVPN.
+Do this if the server is yours. The step numbers match the numbers on the screenshots (the app is shown in Russian; the labels are given in the text).
 
-### A `vless://` link {#fp-vless}
+1.  Open the **XRay** protocol settings on your server and tap **"XRay server settings"** (**1**).
+2.  Tap **"Security"** (**2**): **Reality** must be selected there.
+3.  In the **"Fingerprint"** field choose **`firefox`** instead of `chrome` (**3**).
+4.  Tap **"Save"** (**4**).
 
-The simplest case: it is just a string. Find `fp=chrome` in it, change it to `fp=firefox`, and add the new link to the app.
+<div class="fp-row">
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-1.webp" alt="The “XRay settings” screen: the “XRay server settings” item is outlined and marked with the number 1" width="375" height="679" loading="lazy"><figcaption><b>1.</b> Open “XRay server settings”.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-2.webp" alt="The “XRay VLESS settings” screen: the “Security” item is outlined and marked with the number 2" width="380" height="680" loading="lazy"><figcaption><b>2.</b> Open “Security”.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3a.webp" alt="The Security screen: the Fingerprint field shows chrome by default, outlined and marked with the number 3" width="379" height="678" loading="lazy"><figcaption><b>3.</b> <code>chrome</code> is set by default.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3b.webp" alt="The Security screen: firefox is selected in the Fingerprint field and the Save button is outlined and marked with the number 4" width="378" height="680" loading="lazy"><figcaption><b>3–4.</b> Choose <code>firefox</code> and tap “Save”.</figcaption></figure>
+</div>
 
-### An AmneziaVPN key (`vpn://`) {#fp-vpn}
+:::: details Alternative ways to change the fingerprint
+If the server is not yours, or you need to fix an access that was already issued, change the word `chrome` right inside the key. The edit is always the same — the word `chrome` becomes `firefox` — but where you find it differs.
 
-A `vpn://` key is a packed config, so you cannot edit it by hand. There are two ways.
+**Native XRay format (a `.json` file).** Open the file in a text editor, find the line `"fingerprint": "chrome",`, replace `chrome` with `firefox`, save, and load the file into AmneziaVPN.
 
-**Option 1 — Windows only.** Download the official decoder [amnezia-vpn/config-decoder](https://github.com/amnezia-vpn/config-decoder/releases) (the `cfgview.exe` file) and run it.
+**A `vless://` link.** The simplest case: it is just a string. Find `fp=chrome` in it, change it to `fp=firefox`, and add the new link to the app.
+
+**An AmneziaVPN key (`vpn://`).** A `vpn://` key is a packed config, so you cannot edit it by hand. There are two ways.
+
+*Option 1 — Windows only.* Download the official decoder [amnezia-vpn/config-decoder](https://github.com/amnezia-vpn/config-decoder/releases) (the `cfgview.exe` file) and run it.
 
 1.  Paste the `vpn://` link into the top field — the decoded config appears below.
 2.  Find `"fingerprint\": \"chrome\"` in the decoded text and change `chrome` to `firefox`.
 3.  The `vpn://` link in the top field updates itself — add it to AmneziaVPN.
 
-**Option 2 — universal, works anywhere.** Open **[architect.vai-rice.space/mergekeys](https://architect.vai-rice.space/mergekeys)**.
+*Option 2 — universal, works anywhere.* Open **[architect.vai-rice.space/mergekeys](https://architect.vai-rice.space/mergekeys)**.
 
 1.  Paste your `vpn://` key and press the **JSON** button.
 2.  In the `"last_config"` line, find `"fingerprint\": \"chrome\"` and change `chrome` to `firefox`.
 3.  Export the modified `vpn://` — it is copied to your clipboard. Add it to AmneziaVPN.
 
-### The 3X-UI panel {#fp-3x-ui}
+::: warning A third-party site
+A `vpn://` key contains the access data of your server. Paste it into someone else's website only if you trust it.
+:::
 
-Here the fingerprint is the **uTLS** field — in the Inbound settings, on the Reality tab.
+**The 3X-UI panel.** Here the fingerprint is the **uTLS** field — in the Inbound settings, on the Reality tab.
+::::
 
 ## Only the first user shows up in the app {#one-user}
 
@@ -189,3 +205,12 @@ We sell a server, not a VPN service. Choosing the masking domain, the fingerprin
 ## Sources {#sources}
 
 The material on this page comes from **[Shidla's XRay instructions](https://gitlab.com/ShidlaSGC/amn-instructions/)** — thank you for collecting and verifying it.
+
+<style>
+/* Скриншоты настройки fingerprint (только эта страница) */
+.fp-row{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:14px 18px;margin:16px 0 22px}
+@media (max-width:640px){.fp-row{grid-template-columns:minmax(0,320px)}}
+.fp-shot{margin:0}
+.fp-shot img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px rgba(0,0,0,.28))}
+.fp-shot figcaption{font-size:13px;color:var(--vp-c-text-2);margin-top:8px;line-height:1.45}
+</style>
