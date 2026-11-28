@@ -603,6 +603,12 @@ export default defineConfig({
                 hot: true
               },
               { text: '🔀 Cascade', link: '/en/cascade', homeText: '🔀 Cascade: VPN works again without changing the server', badge: 'New' },
+              {
+                text: '🚦 Split tunneling',
+                link: '/en/split-tunneling',
+                homeText: '🚦 Split tunneling — set it up right away',
+                badge: 'New'
+              },
               { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' }
             ]
           },
@@ -615,6 +621,20 @@ export default defineConfig({
               { text: '🚀 Quick Start', link: '/en/commands' },
 
               { text: '🛡️ VPN Setup', link: '/en/vpn-setup' },
+              {
+                text: '🚦 Split tunneling',
+                link: '/en/split-tunneling',
+                collapsed: true,
+                items: [
+                  { text: 'Why you need it', link: '/en/split-tunneling#why' },
+                  { text: 'Which list to download', link: '/en/split-tunneling#lists' },
+                  { text: 'Setting up by sites', link: '/en/split-tunneling#sites' },
+                  { text: 'Setting up by apps', link: '/en/split-tunneling#apps' },
+                  { text: 'Your own list on iplist', link: '/en/split-tunneling#iplist' },
+                  { text: 'How to check', link: '/en/split-tunneling#check' },
+                  { text: 'FAQ', link: '/en/split-tunneling#faq' }
+                ]
+              },
               { text: '👥 Share and revoke VPN access', link: '/en/share-connection' },
               { text: '👥 Multiple devices', link: '/en/multiple-devices' },
               {
