@@ -292,4 +292,21 @@ Telegram, YouTube, Instagram и браузер, через который вы �
 .st-lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .st-lightbox img{max-width:100%;max-height:100%;border-radius:8px}
 .st-lightbox button{position:absolute;top:12px;right:16px;background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer}
+.amz-important .custom-block.warning .custom-block-title{position:relative;padding-left:32px}
+.amz-important .custom-block.warning .custom-block-title::before{
+  content:'';position:absolute;left:0;top:50%;width:22px;height:22px;margin-top:-11px;
+  background:var(--vp-c-brand-1);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2 22 20.5H2z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 9.5v5' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.6' r='1.25'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.2 22 20.5H2z' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12 9.5v5' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.6' r='1.25'/%3E%3C/svg%3E") center/contain no-repeat;
+  animation:amz-wiggle 4s ease-in-out infinite}
+.amz-important .custom-block.warning .custom-block-title::after{
+  content:'';position:absolute;left:-5px;top:50%;width:32px;height:32px;margin-top:-16px;
+  border:2px solid var(--vp-c-brand-1);border-radius:50%;opacity:0;animation:amz-ring 2s ease-out infinite}
+@keyframes amz-wiggle{
+  0%,62%,100%{transform:rotate(0)}
+  66%{transform:rotate(-14deg)}71%{transform:rotate(12deg)}
+  76%{transform:rotate(-9deg)}81%{transform:rotate(6deg)}86%{transform:rotate(0)}
+}
+@keyframes amz-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.amz-important .custom-block.warning .custom-block-title::before,.amz-important .custom-block.warning .custom-block-title::after{animation:none}}
 </style>
