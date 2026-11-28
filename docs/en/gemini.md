@@ -66,7 +66,7 @@ The restriction only lifts for addresses Google considers residential — and ho
     generativelanguage.googleapis.com
     ```
 
-    The setting lives in the split-tunneling section (sites/apps) — see **[VPN Setup](/en/vpn-setup)**.
+    The setting lives in the split tunneling settings — see **[Split tunneling](/en/split-tunneling)** (add the domains by hand in the "website or IP" field).
 3.  **Use a different AI service.** ChatGPT and Claude, for example, normally work fine from data-center addresses.
 
 ::: tip Keep in mind with split tunneling

@@ -119,7 +119,8 @@ With full access, you can connect to the VPN and manage your server in AmneziaVP
 
 - [Troubleshoot a self-hosted AmneziaWG connection](https://docs.amnezia.org/troubleshooting/self-hosted-amneziawg-not-working).
 - [Self-hosted FAQ](https://docs.amnezia.org/faq#self-hosted-faq).
-- [Split tunneling](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling).
+- [Split tunneling: ready lists of Russian services and app exclusions](/en/split-tunneling).
+- [Split tunneling: the official Amnezia guide](https://docs.amnezia.org/documentation/instructions/vpn-split-tunneling).
 - [Set up a VPN on Android TV](https://docs.amnezia.org/documentation/instructions/android_tv_connect).
 - [Set up a VPN on a Keenetic router](https://docs.amnezia.org/documentation/instructions/keenetic-os-awg).
 - [Set up a VPN on an OpenWrt router](https://docs.amnezia.org/documentation/instructions/openwrt-os-awg).
