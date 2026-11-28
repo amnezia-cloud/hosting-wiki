@@ -33,6 +33,7 @@ Version 3.x added transport protection, which hides not just the handshake but t
 Obfuscation values are easier to generate than to invent:
 
 *   **[AmneziaWG parameter generator](/en/awg-generator)** — our generator: values in app field order, rule checks and updates of an existing config
+*   [architect.vai-rice.space](https://architect.vai-rice.space/amneziawg/) — AmneziaWG Architect: an example of a third-party generator
 *   [voidwaifu.github.io/Special-Junk-Packet-List](https://voidwaifu.github.io/Special-Junk-Packet-List/) — the site has a button with filling instructions
 *   [spatiumstas.github.io/junker](https://spatiumstas.github.io/junker/)
 *   [sageptr.github.io/mini_quic_generator](https://sageptr.github.io/mini_quic_generator/)

@@ -33,6 +33,7 @@ head:
 Значения обфускации удобнее не придумывать, а генерировать:
 
 *   **[Генератор параметров AmneziaWG](/awg-generator)** — наш генератор: значения в порядке полей приложения, проверка правил и обновление готового конфига
+*   [architect.vai-rice.space](https://architect.vai-rice.space/amneziawg/) — AmneziaWG Architect: пример стороннего генератора
 *   [voidwaifu.github.io/Special-Junk-Packet-List](https://voidwaifu.github.io/Special-Junk-Packet-List/) — на сайте есть кнопка с инструкцией по заполнению
 *   [spatiumstas.github.io/junker](https://spatiumstas.github.io/junker/)
 *   [sageptr.github.io/mini_quic_generator](https://sageptr.github.io/mini_quic_generator/)
