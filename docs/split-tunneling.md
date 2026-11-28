@@ -151,7 +151,7 @@ onUnmounted(() => detach && detach())
 
 В AmneziaVPN на главном экране нажмите **«Раздельное туннелирование»** под кнопкой подключения (или **Настройки** → **Подключение**). Откроется окно с двумя пунктами — выберите **«Раздельное туннелирование сайтов»**.
 
-<div class="st-row st-row-1"><figure class="st-shot"><img src="/img/split-tunneling/01.webp" alt="Окно «Раздельное VPN-туннелирование»: пункты для сайтов и для приложений" loading="lazy"><figcaption>Окно «Раздельное VPN-туннелирование»: пункты для сайтов и для приложений</figcaption></figure></div>
+<div class="st-row st-row-1"><figure class="st-shot"><img src="/img/split-tunneling/01.webp" alt="Окно «Раздельное VPN-туннелирование»: пункты для сайтов и для приложений" width="370" height="675" loading="lazy"><figcaption>Окно «Раздельное VPN-туннелирование»: пункты для сайтов и для приложений</figcaption></figure></div>
 
 ### Выберите режим «Напрямую» и загрузите файл {#st-step-3}
 
@@ -163,7 +163,7 @@ onUnmounted(() => detach && detach())
 В режиме «Через VPN» всё получится наоборот: через сервер пойдут только российские сайты, а всё остальное — мимо VPN.
 :::
 
-<div class="st-row st-row-2"><figure class="st-shot"><img src="/img/split-tunneling/02.webp" alt="Режим «Напрямую» и меню ⋮ с импортом списка" loading="lazy"><figcaption>Режим «Напрямую» и меню ⋮ с импортом списка</figcaption></figure><figure class="st-shot"><img src="/img/split-tunneling/03.webp" alt="Список загружен, переключатель включён" loading="lazy"><figcaption>Список загружен, переключатель включён</figcaption></figure></div>
+<div class="st-row st-row-2"><figure class="st-shot"><img src="/img/split-tunneling/02.webp" alt="Режим «Напрямую» и меню ⋮ с импортом списка" width="368" height="678" loading="lazy"><figcaption>Режим «Напрямую» и меню ⋮ с импортом списка</figcaption></figure><figure class="st-shot"><img src="/img/split-tunneling/03.webp" alt="Список загружен, переключатель включён" width="370" height="677" loading="lazy"><figcaption>Список загружен, переключатель включён</figcaption></figure></div>
 
 Загрузка большого списка на слабом устройстве может занять до минуты — это нормально.
 
@@ -171,7 +171,7 @@ onUnmounted(() => detach && detach())
 
 Под кнопкой подключения появится надпись **«Раздельное туннелирование включено»** — всё готово.
 
-<div class="st-row st-row-1"><figure class="st-shot"><img src="/img/split-tunneling/04.webp" alt="VPN подключён, раздельное туннелирование включено" loading="lazy"><figcaption>VPN подключён, раздельное туннелирование включено</figcaption></figure></div>
+<div class="st-row st-row-1"><figure class="st-shot"><img src="/img/split-tunneling/04.webp" alt="VPN подключён, раздельное туннелирование включено" width="372" height="681" loading="lazy"><figcaption>VPN подключён, раздельное туннелирование включено</figcaption></figure></div>
 
 ## Настройка по приложениям {#apps}
 
@@ -217,7 +217,7 @@ Telegram, YouTube, Instagram и браузер, через который вы �
 3. Включите **«Сохранить как файл»** и нажмите **«Отправить»** — скачается файл для Amnezia.
 4. В приложении: **⋮** → **«Добавить импортированные сайты к существующим»** — адреса добавятся к уже загруженному списку, а не заменят его.
 
-<div class="st-row st-row-1 st-row-wide"><figure class="st-shot"><img src="/img/split-tunneling/05.webp" alt="iplist: формат Amnezia, IP-зоны ipv4 (CIDR), отмечены группы russia, vk и yandex" loading="lazy"><figcaption>Формат Amnezia, IP-зоны ipv4 (CIDR), отмечены группы russia, vk и yandex</figcaption></figure></div>
+<div class="st-row st-row-1 st-row-wide"><figure class="st-shot"><img src="/img/split-tunneling/05.webp" alt="iplist: формат Amnezia, IP-зоны ipv4 (CIDR), отмечены группы russia, vk и yandex" width="552" height="849" loading="lazy"><figcaption>Формат Amnezia, IP-зоны ipv4 (CIDR), отмечены группы russia, vk и yandex</figcaption></figure></div>
 
 Один сайт можно добавить и вручную: впишите адрес в поле **«веб-сайт или IP»** внизу экрана и нажмите **+**.
 
