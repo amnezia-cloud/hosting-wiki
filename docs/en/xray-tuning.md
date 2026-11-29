@@ -149,7 +149,7 @@ AmneziaVPN sets `chrome` by default, and some networks block it, so you need `fi
 
 ### In the app {#fp-app}
 
-Do this if the server is yours. The step numbers match the numbers on the screenshots (the app is shown in Russian; the labels are given in the text).
+The screenshots show the Russian interface of the app; the labels are given in the text.
 
 1.  Open the **XRay** protocol settings on your server and tap **"XRay server settings"** (**1**).
 2.  Tap **"Security"** (**2**): **Reality** must be selected there.
