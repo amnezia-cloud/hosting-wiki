@@ -75,7 +75,7 @@ Before the session starts, the client sends `Jc` junk UDP packets of random leng
 
 The point is to smear the timing and size profile of the connection start: instead of a clean “148 bytes, then 92”, DPI sees a queue of differently sized packets in which the real handshake does not stand out.
 
-The price is traffic and start-up time — every junk packet really does go out on the wire. **A `Jc` of 3 to 7 is usually enough**; larger values noticeably slow the connection down, especially on mobile networks.
+The price is traffic and start-up time — every junk packet really does go out on the wire. **A `Jc` of 2 to 7 is usually enough** (in the generator: Eco 1–3, Balanced 2–4, Maximum 3–7); larger values noticeably slow the connection down, especially on mobile networks.
 
 ### S1–S4 — packet padding {#padding}
 
