@@ -704,9 +704,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
   /* ---------- parameters ---------- */
   var MTU = 1280;
   var PROF = {
-    eco: { jc: [1, 3], jmin: [48, 96], jmax: [420, 560], cpa: [[2, 4], [8, 10]] },
-    bal: { jc: [2, 4], jmin: [96, 160], jmax: [880, 1080], cpa: [[6, 12], [40, 60]] },
-    max: { jc: [3, 7], jmin: [200, 300], jmax: [1150, 1240], cpa: [[10, 20], [80, 100]] }
+    eco: { rt: [1, 3], jc: [3, 3], jmin: [48, 96], jmax: [420, 560], cpa: [[2, 4], [8, 10]] },
+    bal: { rt: [2, 4], jc: [4, 6], jmin: [96, 160], jmax: [880, 1080], cpa: [[6, 12], [40, 60]] },
+    max: { rt: [3, 7], jc: [7, 10], jmin: [200, 300], jmax: [1150, 1240], cpa: [[10, 20], [80, 100]] }
   };
   var prof = 'bal', cur = null;
   function hRanges() {
@@ -719,6 +719,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     return out;
   }
   function range(lo, hi) { var a = rnd(lo[0], lo[1]), b = rnd(hi[0], hi[1]); return a + '-' + Math.max(b, a + 1); }
+  // RekeyTimeout: случайный диапазон «от–до» внутри границ профиля (например, для 1–3: 1-2, 1-3 или 2-3)
+  function rtRange(lim) { var pairs = []; for (var a = lim[0]; a < lim[1]; a++) for (var b = a + 1; b <= lim[1]; b++) pairs.push([a, b]); var p = pairs[rnd(0, pairs.length - 1)]; return p[0] + '-' + p[1]; }
 
   /* ---------- CPS chain ---------- */
   function h2(n) { return ('0' + n.toString(16)).slice(-2); }
@@ -772,7 +774,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     v.ContentPaddingAddition = range(P.cpa[0], P.cpa[1]);
     var rk = [rnd(95, 110)]; rk.push(rk[0] + rnd(10, 25));
     v.RekeyAfterTime = rk[0] + '-' + rk[1];
-    v.RekeyTimeout = rnd(3, 4) + '-' + rnd(6, 8);
+    v.RekeyTimeout = rtRange(P.rt);
     var rj = Math.max(rk[1] + rnd(15, 30), 150);
     v.RejectAfterTime = rj + '-' + (rj + rnd(10, 25));
     v.KeepaliveTimeout = rnd(5, 8) + '-' + rnd(12, 16);
@@ -1015,7 +1017,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     if (cfg.ver >= 3) {
       nv.ContentPaddingAddition = range(P.cpa[0], P.cpa[1]);
       var rk = [rnd(95, 110)]; rk.push(rk[0] + rnd(10, 25));
-      nv.RekeyAfterTime = rk[0] + '-' + rk[1]; nv.RekeyTimeout = rnd(3, 4) + '-' + rnd(6, 8);
+      nv.RekeyAfterTime = rk[0] + '-' + rk[1]; nv.RekeyTimeout = rtRange(P.rt);
       var rj = Math.max(rk[1] + rnd(15, 30), 150); nv.RejectAfterTime = rj + '-' + (rj + rnd(10, 25));
       nv.KeepaliveTimeout = rnd(5, 8) + '-' + rnd(12, 16); nv.MaxHandshakeAttempts = rnd(15, 17) + '-' + rnd(19, 22);
     }

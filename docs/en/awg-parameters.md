@@ -65,6 +65,8 @@ It is useful to give different devices **different** `Jc`, `Jmin`, `Jmax` and `I
 
 The 3.0 timers: `RekeyAfterTime`, `RekeyTimeout`, `RejectAfterTime`, `KeepaliveTimeout`, `MaxHandshakeAttempts`.
 
+`RekeyTimeout` is the pause before the handshake is retried when there is no answer (plain WireGuard uses a fixed 5 seconds). Each time, the generator picks a random range inside the profile's limits: for Economy within 1–3 s (for example `1-2`, `2-3` or `1-3`), for Balanced within 2–4 s, and for Hardened within 3–7 s. The shorter the timer, the faster the connection on a poor network, but the sooner the client runs out of `MaxHandshakeAttempts` and gives up.
+
 They require no agreement, but do not push them to extremes either: otherwise one side will start re-establishing a session the other still considers alive.
 
 ## The parameters one by one {#parameters}
@@ -75,7 +77,7 @@ Before the session starts, the client sends `Jc` junk UDP packets of random leng
 
 The point is to smear the timing and size profile of the connection start: instead of a clean “148 bytes, then 92”, DPI sees a queue of differently sized packets in which the real handshake does not stand out.
 
-The price is traffic and start-up time — every junk packet really does go out on the wire. **A `Jc` of 2 to 7 is usually enough** (in the generator: Eco 1–3, Balanced 2–4, Maximum 3–7); larger values noticeably slow the connection down, especially on mobile networks.
+The price is traffic and start-up time — every junk packet really does go out on the wire. **A `Jc` of 3 to 7 is usually enough**; larger values noticeably slow the connection down, especially on mobile networks.
 
 ### S1–S4 — packet padding {#padding}
 
