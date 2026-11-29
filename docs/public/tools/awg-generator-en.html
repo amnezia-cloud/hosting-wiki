@@ -469,6 +469,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
 .fg-apps .pan{border-color:#1f2a22;box-shadow:0 20px 50px -30px rgba(0,0,0,.9)}
 .fg-ghost{font:600 13.5px "IBM Plex Sans",sans-serif;height:40px;padding:0 14px;border-radius:10px;border:1px solid #234030;background:none;color:#8fb39a;cursor:pointer}
 .fg-ghost:hover{border-color:#00e63d;color:#3cf06a}
+.fg-copy:disabled,.fg-ghost:disabled,.pan .win-save:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+.fg-copy:disabled:hover{background:rgba(0,230,61,.1);box-shadow:none}
+.fg-ghost:disabled:hover{border-color:#234030;color:#8fb39a}
+.pan .win-save:disabled:hover{border-color:var(--app-line);background:#2a2a2e}
 #p-gen .log.on{max-height:220px}
 #devOut .dev-card{margin:14px 0 0;border-color:#1f2a22}
 /* ===== Checks ===== */
@@ -578,7 +582,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
       <div class="log" id="genLog" aria-live="polite"></div>
       <div class="fg-apps"><div id="appBody" aria-label="AmneziaWG settings screens in the app"></div></div>
       <div class="fg-foot">
-        <span class="st-led" id="genLed" aria-hidden="true"></span><span id="genStatus" class="st-txt">generating…</span>
+        <span class="st-led" id="genLed" aria-hidden="true"></span><span id="genStatus" class="st-txt">choose a profile and press “Generate”</span>
         <span class="sp"></span>
         <button type="button" class="fg-ghost" id="devBtn2">📱 One more device</button>
         <button type="button" class="fg-copy" id="copyAll2">⧉ Copy all</button>
@@ -708,7 +712,9 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     bal: { rt: [2, 4], jc: [4, 6], jmin: [96, 160], jmax: [880, 1080], cpa: [[6, 12], [40, 60]] },
     max: { rt: [3, 7], jc: [7, 10], jmin: [200, 300], jmax: [1150, 1240], cpa: [[10, 20], [80, 100]] }
   };
-  var prof = 'bal', cur = null;
+  var prof = 'bal', cur = null, generated = false;
+  // пустой набор значений: до нажатия «Сгенерировать» все поля остаются пустыми
+  function blank() { var o = {}; ['Jc', 'Jmin', 'Jmax', 'S1', 'S2', 'S3', 'S4', 'H1', 'H2', 'H3', 'H4', 'ContentPaddingAddition', 'RekeyAfterTime', 'RekeyTimeout', 'RejectAfterTime', 'KeepaliveTimeout', 'MaxHandshakeAttempts', 'MTU'].forEach(function (k) { o[k] = ''; }); o._hpk = false; return o; }
   function hRanges() {
     var out = [], used = [];
     while (out.length < 4) {
@@ -811,6 +817,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     KeepaliveTimeout: 'KeepaliveTimeout - Keepalive timeout', MaxHandshakeAttempts: 'MaxHandshakeAttempts - Max handshake attempts', MTU: 'MTU — recommended'
   };
   function af(k, val, anim, label, mono) {
+    if (val === '' || val === undefined || val === null) return '<div class="af blank' + (mono ? ' mono' : '') + '"><span class="l">' + esc(label || LABELS[k] || k) + '</span><span class="v"></span></div>';
     return '<button type="button" class="af' + (anim ? ' flip' : '') + (mono ? ' mono' : '') + '" data-k="' + k + '" data-v="' + esc(val) + '"><span class="l">' + esc(label || LABELS[k] || k) + '</span><span class="v">' + esc(val) + '</span><span class="cp">copy</span></button>';
   }
   function cap(t) { return '<div class="app-cap">' + t + '</div>'; }
@@ -833,7 +840,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
   function pan(title, tag, body, keys) {
     return '<div class="pan"><div class="app-head"><span class="back" aria-hidden="true">←</span><span class="t">' + title + '</span></div>' +
       '<span class="win-tag">' + tag + '</span><div class="app-body">' + body + '</div>' +
-      '<div class="win-foot"><button type="button" class="win-save" data-act="copy-win" data-keys="' + keys.join(',') + '">Copy this screen</button></div></div>';
+      '<div class="win-foot"><button type="button" class="win-save" data-act="copy-win" data-keys="' + keys.join(',') + '"' + (generated ? '' : ' disabled') + '>Copy this screen</button></div></div>';
   }
   function cpsMini() {
     if (cps.on) {
@@ -848,13 +855,13 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     return af('I' + (i + 1), v, false, label, true);
   }
   function render(anim) {
-    var v = cur;
+    var v = generated ? cur : blank();
     var w1 = cap('Junk packets') + grp(['Jc', 'Jmin', 'Jmax'], 3, anim) +
       cap('Packet sizes') + grp(['S1', 'S2', 'S3', 'S4'], 2, anim) +
       cap('Headers') + grp(['H1', 'H2', 'H3', 'H4'], 2, anim);
-    var w2 = cap('Transport protection') + chk('HeaderProtectionKey', v._hpk, v._hpk ? 'Tick it — the app creates the key' : '') +
+    var w2 = cap('Transport protection') + chk('HeaderProtectionKey', generated && v._hpk, generated && v._hpk ? 'Tick it — the app creates the key' : '') +
       grp(['ContentPaddingAddition', 'RekeyAfterTime', 'RekeyTimeout', 'RejectAfterTime', 'KeepaliveTimeout', 'MaxHandshakeAttempts'], 2, anim) +
-      chk('RandomTrailers', true) + chk('DisableCookies', true) +
+      chk('RandomTrailers', generated) + chk('DisableCookies', generated) +
       cap('Connection settings') + grp(['MTU'], 2, anim);
     var w3 = cpsMini() + [0, 1, 2, 3, 4].map(iField).join('');
     var html = '<div class="wins">' +
@@ -864,6 +871,8 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
       '</div>';
     html += '<div id="devOut"></div>';
     document.getElementById('appBody').innerHTML = html;
+    document.getElementById('copyAll2').disabled = !generated; document.getElementById('devBtn2').disabled = !generated;
+    if (!generated) { document.getElementById('checks').innerHTML = ''; document.getElementById('ckSum').textContent = ''; return; }
     var r = rules(v), ok = r.filter(function (x) { return x.ok; }).length;
     document.getElementById('checks').innerHTML = r.map(function (x) { return '<div class="ck ' + (x.ok ? 'ok' : 'bad') + '"><i>' + (x.ok ? '✓' : '✕') + '</i>' + x.t + '</div>'; }).join('');
     document.getElementById('ckSum').textContent = ok + ' of ' + r.length;
@@ -893,6 +902,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     if (act === 'dev') devParams();
   });
   function copyAll() {
+    if (!generated) return;
     var keys = ['Jc', 'Jmin', 'Jmax', 'S1', 'S2', 'S3', 'S4', 'H1', 'H2', 'H3', 'H4'];
     var lines = keys.map(function (k) { return k + ' = ' + cur[k]; });
     cps.vals.forEach(function (v, i) { if (cps.on && v) lines.push('I' + (i + 1) + ' = ' + v); });
@@ -901,6 +911,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
     copy(lines.join('\n'), function () { toast('All parameters copied'); });
   }
   function devParams() {
+    if (!generated) return;
     var P = PROF[prof], d = { Jc: rnd(P.jc[0], P.jc[1]), Jmin: rnd(P.jmin[0], P.jmin[1]), Jmax: Math.min(rnd(P.jmax[0], P.jmax[1]), MTU), ContentPaddingAddition: range(P.cpa[0], P.cpa[1]) };
     var html = '<div class="dev-card"><p>For one specific device’s config — only the client-side part changes. Different values on different devices keep DPI from finding a common pattern.</p><div class="grid2">';
     html += Object.keys(d).map(function (k) { return af(k, d[k], true); }).join('');
@@ -955,7 +966,7 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
   function gStatus(kind, html) { document.getElementById('genLed').className = 'st-led ' + kind; document.getElementById('genStatus').innerHTML = html; }
   function run() {
     genT.forEach(clearTimeout); genT = [];
-    cur = generate(); render(false);
+    cur = generate(); generated = true; render(false);
     var v = cur, pn = { eco: 'Economy', bal: 'Balanced', max: 'Hardened' }[prof];
     var cpsTxt = cps.on ? ({ quic: 'QUIC', dns: 'DNS query', noise: 'random noise' }[cps.mim] + ' · ' + cps.vals.filter(Boolean).length + ' of 5') : 'empty by default';
     var okAll = lastRules.ok === lastRules.n;
@@ -979,12 +990,20 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 "IBM Plex San
   }
   document.getElementById('copyAll2').addEventListener('click', function () { copyAll(); var b = this; b.classList.add('done'); b.textContent = '✓ Copied'; setTimeout(function () { b.classList.remove('done'); b.textContent = '⧉ Copy all'; }, 1600); });
   document.getElementById('devBtn2').addEventListener('click', function () { devParams(); });
+  // сбросить в пустое состояние: поля пустые, журнала нет, значения появятся только после «Сгенерировать»
+  function resetBlank() {
+    genT.forEach(clearTimeout); genT = [];
+    generated = false; cur = blank(); render(false);
+    var lg = document.getElementById('genLog'); lg.className = 'log'; lg.innerHTML = '';
+    document.getElementById('goBtn').classList.remove('busy');
+    gStatus('', 'choose a profile and press “Generate”');
+  }
   document.getElementById('goBtn').addEventListener('click', run);
   document.querySelectorAll('[data-p]').forEach(function (b) {
-    b.addEventListener('click', function () { prof = b.dataset.p; document.querySelectorAll('[data-p]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); run(); });
+    b.addEventListener('click', function () { prof = b.dataset.p; document.querySelectorAll('[data-p]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); resetBlank(); });
   });
-  document.getElementById('hpk').addEventListener('change', run);
-  run();
+  document.getElementById('hpk').addEventListener('change', resetBlank);
+  resetBlank();
 
   /* ---------- update my config ---------- */
   var cfgIn = document.getElementById('cfgIn'), upProf = 'bal';
