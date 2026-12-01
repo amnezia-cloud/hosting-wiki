@@ -1,13 +1,13 @@
 ---
-title: "Amnezia Hosting News"
-description: "Announcements, plan changes, and important notices from Amnezia Hosting — newest first."
+title: "Amnezia Cloud Hosting News"
+description: "Announcements, plan changes, and important notices from Amnezia Cloud Hosting — newest first."
 head:
   - - meta
     - name: keywords
-      content: "amnezia hosting news, announcements, updates, plan changes, notices, amnezia"
+      content: "amnezia cloud hosting, amnezia hosting news, announcements, updates, plan changes, notices, amnezia"
 ---
 
-# 📰 Amnezia Hosting News
+# 📰 Amnezia Cloud Hosting News
 
 Announcements, plan changes, and important notices live here. The newest items come first — flip through the cards with the buttons, the mouse wheel, or a swipe.
 

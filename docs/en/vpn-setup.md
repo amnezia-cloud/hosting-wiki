@@ -9,7 +9,7 @@ head:
 
 # Set up a VPN on your own server
 
-If you don't have a server yet, choose a VPS that fits your needs from [Amnezia Hosting](https://amnezia.host/). All Amnezia Hosting servers meet AmneziaVPN's setup requirements. You can compare server specifications when choosing a plan.
+If you don't have a server yet, choose a VPS that fits your needs from [Amnezia Cloud Hosting](https://amnezia.host/). All Amnezia Cloud Hosting servers meet AmneziaVPN's setup requirements. You can compare server specifications when choosing a plan.
 
 Use the **AmneziaVPN** app to set up a VPN on a **Linux** server you own or rent. You won't need to enter any terminal commands.
 
@@ -34,7 +34,7 @@ Update **AmneziaVPN** to the latest version before setting up or making changes 
 3. Select **Self-hosted VPN**.
 4. Enter your server's login details
 
-   Once you've purchased a server, you'll find its login details in your [**Amnezia Hosting account**](https://my.amnezia.host/). Sign in with the email address and password you used to create your account.
+   Once you've purchased a server, you'll find its login details in your [**Amnezia Cloud Hosting account**](https://my.amnezia.host/). Sign in with the email address and password you used to create your account.
 
    You'll need:
 

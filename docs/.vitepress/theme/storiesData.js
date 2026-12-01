@@ -15,7 +15,7 @@ export const STORIES = {
     "slides": [
       [
         "bg1",
-        "<div class=\"grow\"><div class=\"big rise\">🔀</div></div>\n        <div class=\"k rise d1\">Amnezia Hosting</div>\n        <h2 class=\"rise d2\">Каскад за 30&nbsp;секунд</h2>\n        <p class=\"rise d3\">Что делать, если ваш сервер вдруг перестал открываться из вашего региона.</p>"
+        "<div class=\"grow\"><div class=\"big rise\">🔀</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Каскад за 30&nbsp;секунд</h2>\n        <p class=\"rise d3\">Что делать, если ваш сервер вдруг перестал открываться из вашего региона.</p>"
       ],
       [
         "bg2",
@@ -185,7 +185,7 @@ export const STORIES = {
       "slides": [
         [
           "bg1",
-          "<div class=\"grow\"><div class=\"big rise\">🔀</div></div>\n        <div class=\"k rise d1\">Amnezia Hosting</div>\n        <h2 class=\"rise d2\">Cascade in 30&nbsp;seconds</h2>\n        <p class=\"rise d3\">What to do if your server suddenly stops opening from your region.</p>"
+          "<div class=\"grow\"><div class=\"big rise\">🔀</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Cascade in 30&nbsp;seconds</h2>\n        <p class=\"rise d3\">What to do if your server suddenly stops opening from your region.</p>"
         ],
         [
           "bg2",

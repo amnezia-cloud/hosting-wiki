@@ -28,7 +28,7 @@ If Gemini fails **with the VPN off as well**, the server is not the cause — lo
 
 Google treats data-center connections as higher risk: that is where most automated requests, scraping, and quota-evasion attempts come from. Generative services (Gemini, AI Studio, the Gemini API) are guarded more tightly than search or mail, so anti-fraud filters reject the request before you even sign in.
 
-Address ranges belonging to hosting providers and clouds are publicly known — they are listed in registries and identifiable by autonomous system number (ASN). Any VPS from any provider falls into those lists; this is not specific to Amnezia Hosting.
+Address ranges belonging to hosting providers and clouds are publicly known — they are listed in registries and identifiable by autonomous system number (ASN). Any VPS from any provider falls into those lists; this is not specific to Amnezia Cloud Hosting.
 
 ## Inaccurate geo databases add to it {#geo}
 

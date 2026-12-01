@@ -4,7 +4,7 @@ description: Чеклист данных для тикета, готовый ш�
 head:
   - - meta
     - name: keywords
-      content: поддержка, тикет, обращение, whmcs, помощь, не работает vpn, шаблон обращения, техподдержка amnezia hosting
+      content: поддержка, тикет, обращение, whmcs, помощь, не работает vpn, шаблон обращения, техподдержка amnezia cloud hosting, amnezia hosting
 ---
 
 # 💬 Обращение в поддержку

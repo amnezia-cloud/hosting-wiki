@@ -1,6 +1,6 @@
 ---
 title: Which Plan to Choose
-description: How many people each Amnezia Hosting plan handles on AmneziaWG and XRay, how neighbouring plans differ, and which one to pick for a VPN, a bot, a website or CI.
+description: How many people each Amnezia Cloud Hosting plan handles on AmneziaWG and XRay, how neighbouring plans differ, and which one to pick for a VPN, a bot, a website or CI.
 head:
   - - meta
     - name: keywords

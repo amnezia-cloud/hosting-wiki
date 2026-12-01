@@ -54,7 +54,7 @@ Cascade works differently: **your server stays the same**, and you connect to it
 <div class="cz-cmp-td cz-shk"><ul class="cz-cons"><li><span class="cz-tx" data-t="Renting two servers at full price">Renting two servers at full price</span></li><li><span class="cz-tx" data-t="Manual setup through the console">Manual setup through the console</span></li><li><span class="cz-tx" data-t="Commands must be repeated after installing Docker or enabling a firewall">Commands must be repeated after installing Docker or enabling a firewall</span></li><li><span class="cz-tx" data-t="Checks and diagnostics done by hand">Checks and diagnostics done by hand</span></li><li><span class="cz-tx" data-t="Server management over SSH is unavailable if its address is blocked">Server management over SSH is unavailable if its address is blocked</span></li></ul><div class="cz-stamp" aria-hidden="true">Costly &amp; complex</div></div>
 </div>
 <div class="cz-cmp-col">
-<div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Hosting</div>
+<div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Cloud Hosting</div>
 <div class="cz-cmp-td"><div class="cz-ttl">Server + the Cascade service</div><p class="cz-desc">$2 a month instead of paying for a second server. The addresses come from the same data centers as your server, so latency barely increases. No command line: just enter your AmneziaWG port and SSH port. You can manage the server through Cascade even if its own address is blocked.</p><a class="cz-cmp-cta" href="https://storage.googleapis.com/amnezia/host?m-path=/en/cascade" target="_blank" rel="noreferrer">Learn more about Cascade <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
@@ -114,7 +114,7 @@ After payment you get two addresses. They come from different subnets: if one be
 
 <div class="cz-check">
 
-- Your server is rented from Amnezia Hosting — Cascade works only with our servers.
+- Your server is rented from Amnezia Cloud Hosting — Cascade works only with our servers.
 - The **Amnezia VPN** app is installed, version **5.1.1.10 or later**.
 - You have the server login details at hand: username `root` and the password. You can find them in your account, on the server card.
 - The **Cascade** service is paid for and shows up in your account.
@@ -286,7 +286,7 @@ Traffic passes through an extra node, so there may be a small additional delay. 
 :::
 
 ::: details Can I use Cascade with a server from another provider?
-No, Cascade works only with servers at Amnezia Hosting.
+No, Cascade works only with servers at Amnezia Cloud Hosting.
 :::
 
 ::: details Can I point Cascade to another server of mine?
@@ -354,7 +354,7 @@ For now, the VPN address accepts only UDP, and the SSH address only TCP: it's us
 .vp-doc a.cz-cta-btn:hover{background:var(--vp-c-brand-2);color:#06210f}
 @media (max-width:640px){.cz-cta{flex-direction:column;align-items:flex-start;gap:14px}.vp-doc a.cz-cta-btn{align-self:stretch;justify-content:center}}
 
-/* Окно сравнения «Другие решения / Amnezia Hosting» (классы cz-cmp, cz-cons, cz-stamp, cz-warn) */
+/* Окно сравнения «Другие решения / Amnezia Cloud Hosting» (классы cz-cmp, cz-cons, cz-stamp, cz-warn) */
 .vp-doc .cz-cmp{--cz-warn-fill:#f59e0b;--cz-warn-text:#92400e;position:relative;margin:22px 0;color:var(--vp-c-text-1)}
 html.dark .vp-doc .cz-cmp{--cz-warn-fill:#fbbf24;--cz-warn-text:#fcd34d}
 .vp-doc .cz-cmp *{box-sizing:border-box}

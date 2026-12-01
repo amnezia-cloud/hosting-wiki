@@ -9,7 +9,7 @@ const STRINGS = {
     more: 'Подробнее',
     emptyTitle: 'Пока новостей нет',
     emptyText:
-      'Здесь будут появляться анонсы, изменения в тарифах и важные объявления Amnezia Hosting.'
+      'Здесь будут появляться анонсы, изменения в тарифах и важные объявления Amnezia Cloud Hosting.'
   },
   en: {
     prev: 'Previous news',
@@ -17,7 +17,7 @@ const STRINGS = {
     more: 'Read more',
     emptyTitle: 'No news yet',
     emptyText:
-      'Announcements, plan changes, and important notices from Amnezia Hosting will appear here.'
+      'Announcements, plan changes, and important notices from Amnezia Cloud Hosting will appear here.'
   }
 }
 

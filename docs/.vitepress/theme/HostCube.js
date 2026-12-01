@@ -20,13 +20,13 @@ const STRINGS = {
   ru: {
     title: 'Наш сайт',
     url: 'https://storage.googleapis.com/amnezia/host',
-    label: 'AmneziaCloud Hosting',
+    label: 'Amnezia Cloud Hosting',
     tips: ['VPS от 5,25 $/мес', 'Безлимитный трафик', 'Сервер за 5 минут', 'Дата-центр в Амстердаме', 'Оплата картами и СБП']
   },
   en: {
     title: 'Our site',
     url: 'https://storage.googleapis.com/amnezia/host',
-    label: 'AmneziaCloud Hosting',
+    label: 'Amnezia Cloud Hosting',
     tips: ['VPS from $5.25/mo', 'Unlimited traffic', 'Server in 5 minutes', 'Amsterdam data center', 'Pay by card or crypto']
   }
 }
@@ -254,7 +254,7 @@ export default {
                   h('span', { class: ['amz-host__say', 'is-tip', current.value === i ? 'is-on' : null], 'aria-hidden': 'true' }, tip)
                 )
               ]),
-              h('span', { class: 'amz-host__url' }, ['Amnezia', h('b', null, 'Cloud'), ' Hosting'])
+              h('span', { class: 'amz-host__url' }, ['Amnezia ', h('b', null, 'Cloud'), ' Hosting'])
             ])
           ])
   }
