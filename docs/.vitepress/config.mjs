@@ -134,7 +134,8 @@ export default defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', href: '/favicon.png' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon.png' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/logo.png' }],
     // Основные начертания IBM Plex Sans — чтобы текст не мигал системным шрифтом
     ['link', {
       rel: 'preload',
@@ -156,7 +157,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/logo.png',
+    logo: { light: '/brand/logo-mark-light.svg', dark: '/brand/logo-mark-dark.svg', alt: 'Amnezia Cloud Hosting' },
     socialLinks,
     search: {
       provider: 'local',

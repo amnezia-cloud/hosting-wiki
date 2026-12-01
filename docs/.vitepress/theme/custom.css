@@ -1378,10 +1378,14 @@ a.amz-crumbs__link:hover,
 }
 .amz-footer__logo {
   display: block;
-  width: 200px;
+  width: 190px;
   max-width: 100%;
   height: auto;
 }
+/* Логотип с текстом: зелёный текст — на тёмном фоне, чёрный — на светлом. */
+.amz-footer__logo--dark { display: none; }
+.dark .amz-footer__logo--dark { display: block; }
+.dark .amz-footer__logo--light { display: none; }
 .amz-footer__cols {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
