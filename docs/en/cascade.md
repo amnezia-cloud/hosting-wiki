@@ -46,11 +46,26 @@ If your server's IP address becomes unreachable from your region, the VPN stops 
 
 Cascade works differently: **your server stays the same**, and you connect to it through a new address. The only thing you need to update is the connections — yours and those of everyone you have shared access with.
 
+<div class="cz-cmp">
+<div class="cz-cmp-tbl">
+<div class="cz-cmp-cols">
+<div class="cz-cmp-col">
+<div class="cz-cmp-th bad"><span class="cz-ic" aria-hidden="true">✕</span>Other solutions</div>
+<div class="cz-cmp-td cz-shk"><ul class="cz-cons"><li><span class="cz-tx" data-t="Renting two servers at full price">Renting two servers at full price</span></li><li><span class="cz-tx" data-t="Manual setup through the console">Manual setup through the console</span></li><li><span class="cz-tx" data-t="Commands must be repeated after installing Docker or enabling a firewall">Commands must be repeated after installing Docker or enabling a firewall</span></li><li><span class="cz-tx" data-t="Checks and diagnostics done by hand">Checks and diagnostics done by hand</span></li><li><span class="cz-tx" data-t="Server management over SSH is unavailable if its address is blocked">Server management over SSH is unavailable if its address is blocked</span></li></ul><div class="cz-stamp" aria-hidden="true">Costly &amp; complex</div></div>
+</div>
+<div class="cz-cmp-col">
+<div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Hosting</div>
+<div class="cz-cmp-td"><div class="cz-ttl">Server + the Cascade service</div><p class="cz-desc">$2 a month instead of paying for a second server. The addresses come from the same data centers as your server. No command line: just enter your AmneziaWG port and SSH port. You can manage the server through Cascade even if its own address is blocked.</p><a class="cz-cmp-cta" href="https://storage.googleapis.com/amnezia/host?m-path=/en/cascade" target="_blank" rel="noreferrer">Learn more about Cascade <span aria-hidden="true">→</span></a></div>
+</div>
+</div>
+<div class="cz-cmp-foot"><div class="cz-warn"><span class="cz-tri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6 L22.4 20.4 H1.6 Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9 v5.4" stroke="#1a1000" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.3" fill="#1a1000"/></svg></span><span><b>Important:</b> the Cascade service from our Hosting only works with our servers</span></div></div>
+</div>
+</div>
+
 <div class="cz-summary">
 <div><b>Same server</b><span>your data and installed protocols stay in place</span></div>
 <div><b>Two new addresses</b><span>one for VPN, one for managing the server</span></div>
 <div><b>~10 minutes</b><span>to set up with this guide</span></div>
-<div><b>$2 a month</b><span>instead of a new server and setting everything up again</span></div>
 </div>
 
 ## How it works {#how}
@@ -276,11 +291,11 @@ For now, the VPN address accepts only UDP, and the SSH address only TCP: it's us
 
 <style>
 /* Styles for this page only (classes prefixed with cz-) */
-.cz-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}
+.cz-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
 .cz-summary div{padding:14px;border:1.5px solid var(--vp-c-brand-1);border-radius:12px;background:var(--vp-c-brand-soft)}
 .cz-summary b{display:block;color:var(--vp-c-brand-1);font-size:16px;line-height:1.3;margin-bottom:4px}
 .cz-summary span{display:block;font-size:13px;line-height:1.45;color:var(--vp-c-text-1)}
-@media (max-width:760px){.cz-summary{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.cz-summary{grid-template-columns:1fr 1fr}.cz-summary div:last-child{grid-column:1/-1}}
 
 .cz-scheme{margin:20px 0;padding:18px;border:1px solid var(--vp-c-divider);border-radius:12px;background:var(--vp-c-bg-soft)}
 .cz-scheme-svg{width:100%;height:auto;display:block}
@@ -328,6 +343,51 @@ For now, the VPN address accepts only UDP, and the SSH address only TCP: it's us
 .vp-doc a.cz-cta-btn{flex:none;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--vp-c-brand-1);color:#06210f;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background-color .15s ease}
 .vp-doc a.cz-cta-btn:hover{background:var(--vp-c-brand-2);color:#06210f}
 @media (max-width:640px){.cz-cta{flex-direction:column;align-items:flex-start;gap:14px}.vp-doc a.cz-cta-btn{align-self:stretch;justify-content:center}}
+
+/* Окно сравнения «Другие решения / Amnezia Hosting» (классы cz-cmp, cz-cons, cz-stamp, cz-warn) */
+.vp-doc .cz-cmp{--cz-warn-fill:#f59e0b;--cz-warn-text:#92400e;position:relative;margin:22px 0;color:var(--vp-c-text-1)}
+html.dark .vp-doc .cz-cmp{--cz-warn-fill:#fbbf24;--cz-warn-text:#fcd34d}
+.vp-doc .cz-cmp *{box-sizing:border-box}
+.vp-doc .cz-cmp ul,.vp-doc .cz-cmp li,.vp-doc .cz-cmp p{margin:0;padding:0}
+.vp-doc .cz-cmp ul{list-style:none}
+.vp-doc .cz-cmp-tbl{border:1px solid var(--vp-c-divider);border-radius:12px;overflow:hidden;background:var(--vp-c-bg)}
+.vp-doc .cz-cmp-cols{display:grid;grid-template-columns:1.2fr 1.4fr}
+.vp-doc .cz-cmp-col+.cz-cmp-col{border-left:1px solid var(--vp-c-divider)}
+.vp-doc .cz-cmp-th{display:flex;align-items:center;gap:8px;padding:9px 16px;font-weight:700;font-size:13.5px;line-height:1.3;background:color-mix(in srgb,var(--vp-c-brand-1) 12%,var(--vp-c-bg-soft))}
+.vp-doc .cz-ic{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:50%;font-size:12px;font-weight:900}
+.vp-doc .cz-cmp-th.bad .cz-ic{background:var(--amz-alert-accent);color:var(--amz-alert-chip-text)}
+.vp-doc .cz-cmp-th.good .cz-ic{background:var(--vp-c-brand-3);color:var(--vp-button-brand-text)}
+.vp-doc .cz-cmp-td{position:relative;padding:12px 16px;border-top:1px solid var(--vp-c-divider)}
+.vp-doc .cz-cons{display:flex;flex-direction:column;gap:7px}
+.vp-doc .cz-cons li{position:relative;padding-left:22px;font-size:14px;line-height:1.35;color:var(--vp-c-text-2)}
+.vp-doc .cz-cons li::before{content:"✕";position:absolute;left:0;top:2px;font-weight:800;font-size:11.5px;color:var(--amz-alert-accent)}
+.vp-doc .cz-tx{position:relative;display:block}
+.vp-doc .cz-tx::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:0;right:0;color:transparent;text-decoration:line-through;text-decoration-color:var(--amz-alert-accent);text-decoration-thickness:2.5px;clip-path:inset(0 100% 0 0);pointer-events:none;animation:cz-sk 5s linear infinite}
+.vp-doc .cz-stamp{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%) rotate(-9deg);padding:5px 13px;border:3.5px solid var(--amz-alert-accent);border-radius:8px;color:var(--amz-alert-accent);font-size:22px;line-height:1;font-weight:900;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,var(--vp-c-bg) 55%,transparent);opacity:0;pointer-events:none;z-index:3;animation:cz-slam 5s cubic-bezier(.2,1.2,.4,1) infinite}
+.vp-doc .cz-shk{animation:cz-shk 5s linear infinite}
+.vp-doc .cz-shk .cz-cons{animation:cz-dim 5s ease-in-out infinite}
+.vp-doc .cz-ttl{margin:0 0 3px;font-size:18px;line-height:1.25;font-weight:700;color:var(--vp-c-text-1)}
+.vp-doc .cz-desc{font-size:14px;line-height:1.5;color:var(--vp-c-text-2)}
+.vp-doc a.cz-cmp-cta{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 16px;border-radius:10px;font-weight:700;font-size:13.5px;line-height:1.2;text-decoration:none;background:var(--vp-button-brand-bg);color:var(--vp-button-brand-text);transition:background .2s,transform .2s}
+.vp-doc a.cz-cmp-cta:hover{background:var(--vp-button-brand-hover-bg);color:var(--vp-button-brand-text);transform:translateY(-1px)}
+.vp-doc a.cz-cmp-cta span{display:inline-block;transition:transform .2s}
+.vp-doc a.cz-cmp-cta:hover span{transform:translateX(4px)}
+.vp-doc .cz-cmp-foot{padding:10px 16px;border-top:1px solid var(--vp-c-divider);background:color-mix(in srgb,var(--cz-warn-fill) 9%,var(--vp-c-bg))}
+.vp-doc .cz-warn{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.4;color:var(--vp-c-text-1)}
+.vp-doc .cz-warn b{color:var(--cz-warn-text);font-weight:800}
+.vp-doc .cz-tri{position:relative;flex:none;display:grid;place-items:center;width:26px;height:26px}
+.vp-doc .cz-tri svg{position:relative;z-index:1;display:block;width:26px;height:26px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--cz-warn-fill) 70%,transparent));animation:cz-tp 1.8s ease-in-out infinite}
+.vp-doc .cz-tri svg path:first-child{fill:var(--cz-warn-fill);stroke:var(--cz-warn-fill)}
+.vp-doc .cz-tri::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--cz-warn-fill);opacity:0;animation:cz-tr 1.8s ease-out infinite}
+@keyframes cz-tp{0%,100%{transform:scale(1)}45%{transform:scale(1.16)}}
+@keyframes cz-tr{0%{transform:scale(.55);opacity:.9}70%,100%{transform:scale(1.6);opacity:0}}
+/* цикл 5 секунд: 2 с список читается, падает штамп и ВЕСЬ список зачёркивается, держится, стирается */
+@keyframes cz-sk{0%,38%{clip-path:inset(0 100% 0 0)}43%{clip-path:inset(0 0 0 0)}84%{clip-path:inset(0 0 0 0)}92%,100%{clip-path:inset(0 0 0 100%)}}
+@keyframes cz-slam{0%,36%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(2.6)}40%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(.94)}44%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1.05)}48%,84%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}92%,100%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}}
+@keyframes cz-shk{0%,39%{transform:none}40%{transform:translate(-4px,2px) rotate(-.5deg)}41.5%{transform:translate(4px,-2px) rotate(.5deg)}43%{transform:translate(-2px,1px)}46%,100%{transform:none}}
+@keyframes cz-dim{0%,38%{opacity:1}46%,84%{opacity:.55}92%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.vp-doc .cz-cmp *,.vp-doc .cz-cmp *::before,.vp-doc .cz-cmp *::after{animation:none!important;transition:none!important}.vp-doc .cz-tx::after{clip-path:none}.vp-doc .cz-stamp{opacity:1}}
+@media (max-width:760px){.vp-doc .cz-cmp-cols{grid-template-columns:1fr}.vp-doc .cz-cmp-col+.cz-cmp-col{border-left:0;border-top:1px solid var(--vp-c-divider)}.vp-doc .cz-stamp{font-size:18px}}
 
 </style>
 
