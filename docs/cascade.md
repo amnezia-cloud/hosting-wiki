@@ -55,7 +55,7 @@ onUnmounted(() => detach && detach())
 </div>
 <div class="cz-cmp-col">
 <div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Hosting</div>
-<div class="cz-cmp-td"><div class="cz-ttl">Сервер + услуга Каскад</div><p class="cz-desc">$2 в месяц вместо оплаты второго сервера. Адреса из тех же дата-центров, что и ваш сервер. Без консоли: достаточно указать порт AmneziaWG и порт SSH. Сервером можно управлять через Каскад, даже если его адрес заблокирован.</p><a class="cz-cmp-cta" href="https://storage.googleapis.com/amnezia/host?m-path=/ru/cascade" target="_blank" rel="noreferrer">Подробнее о Каскаде <span aria-hidden="true">→</span></a></div>
+<div class="cz-cmp-td"><div class="cz-ttl">Сервер + услуга Каскад</div><p class="cz-desc">$2 в месяц вместо оплаты второго сервера. Адреса из тех же дата-центров, что и ваш сервер, поэтому задержка почти не увеличивается. Без консоли: достаточно указать порт AmneziaWG и порт SSH. Сервером можно управлять через Каскад, даже если его адрес заблокирован.</p><a class="cz-cmp-cta" href="https://storage.googleapis.com/amnezia/host?m-path=/ru/cascade" target="_blank" rel="noreferrer">Подробнее о Каскаде <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
 <div class="cz-cmp-foot"><div class="cz-warn"><span class="cz-tri" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.6 L22.4 20.4 H1.6 Z" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9 v5.4" stroke="#1a1000" stroke-width="2.3" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.3" fill="#1a1000"/></svg></span><span><b>Важно:</b> услуга Каскад от нашего Хостинга работает только с нашими серверами</span></div></div>
