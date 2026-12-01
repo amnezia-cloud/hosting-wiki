@@ -37,7 +37,7 @@ const MIRROR = 'https://storage.googleapis.com/amnezia/'
 const STRINGS = {
   ru: {
     title: 'База знаний',
-    lead: 'Как подключиться к серверу Amnezia Hosting, настроить свой VPN и разобраться, если что-то не работает.',
+    lead: 'Как подключиться к серверу Amnezia Cloud Hosting, настроить свой VPN и разобраться, если что-то не работает.',
     // Главная кнопка, рядом обычные ссылки, ниже — строка зеркал.
     primary: { icon: 'account', text: 'Личный кабинет', link: 'https://my.amnezia.host' },
     links: [
@@ -65,7 +65,7 @@ const STRINGS = {
   },
   en: {
     title: 'Knowledge base',
-    lead: 'How to connect to your Amnezia Hosting server, set up your own VPN and sort things out when something breaks.',
+    lead: 'How to connect to your Amnezia Cloud Hosting server, set up your own VPN and sort things out when something breaks.',
     primary: { icon: 'account', text: 'Client area', link: 'https://my.amnezia.host' },
     links: [
       { icon: 'channel', text: 'Telegram channel', link: 'https://t.me/amneziahosting' },

@@ -20,7 +20,7 @@ const footerFor = (locale, labels) => ({
     {
       title: labels.products,
       links: [
-        { text: 'Amnezia Hosting', link: SITE },
+        { text: 'Amnezia Cloud Hosting', link: SITE },
         { text: labels.mirror, link: SITE_MIRROR },
         { text: labels.account, link: 'https://my.amnezia.host' },
         { text: 'Amnezia VPN', link: 'https://amnezia.org' }
@@ -46,7 +46,7 @@ const footerFor = (locale, labels) => ({
     }
   ],
   copyright:
-    'LLC "AIMor", Yerevan, 2 Avetis Aharonyan St. Registration number: 264.110.1229448 · © 2026 Amnezia Hosting'
+    'LLC "AIMor", Yerevan, 2 Avetis Aharonyan St. Registration number: 264.110.1229448 · © 2026 Amnezia Cloud Hosting'
 })
 
 // Все группы сайдбара изначально свёрнуты. VitePress сам раскрывает ту,
@@ -92,7 +92,7 @@ function amzSections(md) {
 }
 
 export default defineConfig({
-  title: 'Amnezia Hosting Wiki',
+  title: 'Amnezia Cloud Hosting Wiki',
   description: 'VPS-серверы для собственного VPN без сложной настройки. Руководства по подключению, настройке VPN и управлению сервером.',
   base: '/', // кастомный домен wiki.amnezia.host — сайт в корне, не в /hosting-wiki/
   cleanUrls: false,
@@ -152,7 +152,7 @@ export default defineConfig({
     }],
     ['meta', { name: 'theme-color', content: '#00e63d' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Amnezia Hosting Wiki' }]
+    ['meta', { property: 'og:title', content: 'Amnezia Cloud Hosting Wiki' }]
   ],
 
   themeConfig: {

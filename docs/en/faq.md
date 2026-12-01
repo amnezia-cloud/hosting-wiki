@@ -4,7 +4,7 @@ description: "An index of every topic: connection and VPN, server and access, bi
 head:
   - - meta
     - name: keywords
-      content: faq, frequently asked questions, help, troubleshooting, amnezia hosting, support
+      content: faq, frequently asked questions, help, troubleshooting, amnezia cloud hosting, amnezia hosting, support
 ---
 
 # ❓ Frequently Asked Questions

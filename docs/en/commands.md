@@ -1,6 +1,6 @@
 ---
 title: "Quick Start with VPS"
-description: "Your first SSH connection to an Amnezia Hosting server, updating the system, and the basic Linux commands."
+description: "Your first SSH connection to an Amnezia Cloud Hosting server, updating the system, and the basic Linux commands."
 head:
   - - meta
     - name: keywords
@@ -9,7 +9,7 @@ head:
 
 # 🚀 Quick Start <span class="green">with VPS</span>
 
-This guide will help you make your first connection to your new Amnezia Hosting server and introduce you to the basic commands for managing the system.
+This guide will help you make your first connection to your new Amnezia Cloud Hosting server and introduce you to the basic commands for managing the system.
 
 ## 🚀 Step 1. Get Server Credentials
 

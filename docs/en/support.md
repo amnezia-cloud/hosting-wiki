@@ -4,7 +4,7 @@ description: A checklist of details for your ticket, a ready-to-fill template, t
 head:
   - - meta
     - name: keywords
-      content: support, ticket, help, whmcs, vpn not working, support template, amnezia hosting support
+      content: support, ticket, help, whmcs, vpn not working, support template, amnezia cloud hosting, amnezia hosting support
 ---
 
 # 💬 Contacting Support

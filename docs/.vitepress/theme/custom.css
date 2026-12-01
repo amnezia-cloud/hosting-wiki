@@ -1,9 +1,9 @@
 /* ==========================================================================
-   AMNEZIA HOSTING WIKI — VitePress custom theme
+   AMNEZIA CLOUD HOSTING WIKI — VitePress custom theme
    Раскладка повторяет базу знаний docs.amnezia.org: разделы статьи —
    карточками, хлебные крошки над заголовком, дата обновления под ним,
    плашки в шапке и сайдбаре, футер колонками. Акцент — зелёный бренд
-   Amnezia Hosting. Две темы: светлая (:root) и тёмная (.dark).
+   Amnezia Cloud Hosting. Две темы: светлая (:root) и тёмная (.dark).
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -1376,17 +1376,11 @@ a.amz-crumbs__link:hover,
   color: var(--vp-c-text-1);
   text-decoration: none;
 }
-.amz-footer__brand img {
-  border-radius: 14px;
-}
-.amz-footer__brand-name {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.amz-footer__brand-name span {
-  margin-left: 6px;
-  color: var(--vp-c-brand-1);
+.amz-footer__logo {
+  display: block;
+  width: 200px;
+  max-width: 100%;
+  height: auto;
 }
 .amz-footer__cols {
   display: grid;

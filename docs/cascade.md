@@ -54,7 +54,7 @@ onUnmounted(() => detach && detach())
 <div class="cz-cmp-td cz-shk"><ul class="cz-cons"><li><span class="cz-tx" data-t="Аренда двух серверов за полную стоимость">Аренда двух серверов за полную стоимость</span></li><li><span class="cz-tx" data-t="Ручная настройка через консоль">Ручная настройка через консоль</span></li><li><span class="cz-tx" data-t="Команды нужно повторять после установки Docker или включения файрвола">Команды нужно повторять после установки Docker или включения файрвола</span></li><li><span class="cz-tx" data-t="Проверка и диагностика вручную">Проверка и диагностика вручную</span></li><li><span class="cz-tx" data-t="Управление сервером по SSH недоступно, если его адрес заблокирован">Управление сервером по SSH недоступно, если его адрес заблокирован</span></li></ul><div class="cz-stamp" aria-hidden="true">Дорого и сложно</div></div>
 </div>
 <div class="cz-cmp-col">
-<div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Hosting</div>
+<div class="cz-cmp-th good"><span class="cz-ic" aria-hidden="true">✓</span>Amnezia Cloud Hosting</div>
 <div class="cz-cmp-td"><div class="cz-ttl">Сервер + услуга Каскад</div><p class="cz-desc">$2 в месяц вместо оплаты второго сервера. Адреса из тех же дата-центров, что и ваш сервер, поэтому задержка почти не увеличивается. Без консоли: достаточно указать порт AmneziaWG и порт SSH. Сервером можно управлять через Каскад, даже если его адрес заблокирован.</p><a class="cz-cmp-cta" href="https://storage.googleapis.com/amnezia/host?m-path=/ru/cascade" target="_blank" rel="noreferrer">Подробнее о Каскаде <span aria-hidden="true">→</span></a></div>
 </div>
 </div>
@@ -114,7 +114,7 @@ onUnmounted(() => detach && detach())
 
 <div class="cz-check">
 
-- Сервер арендован в Amnezia Hosting — Каскад работает только с нашими серверами.
+- Сервер арендован в Amnezia Cloud Hosting — Каскад работает только с нашими серверами.
 - Установлено приложение **Amnezia VPN** версии **5.1.1.10 и выше**.
 - Под рукой данные для входа на сервер: логин `root` и пароль. Они есть в личном кабинете, в карточке сервера.
 - Услуга **Каскад** оплачена и отображается в личном кабинете.
@@ -286,7 +286,7 @@ ssh -p 38906 root@203.0.113.89
 :::
 
 ::: details Можно подключить сервер у другого провайдера?
-Нет, Каскад работает только с серверами в Amnezia Hosting.
+Нет, Каскад работает только с серверами в Amnezia Cloud Hosting.
 :::
 
 ::: details Можно перенаправить Каскад на другой свой сервер?
@@ -354,7 +354,7 @@ ssh -p 38906 root@203.0.113.89
 .vp-doc a.cz-cta-btn:hover{background:var(--vp-c-brand-2);color:#06210f}
 @media (max-width:640px){.cz-cta{flex-direction:column;align-items:flex-start;gap:14px}.vp-doc a.cz-cta-btn{align-self:stretch;justify-content:center}}
 
-/* Окно сравнения «Другие решения / Amnezia Hosting» (классы cz-cmp, cz-cons, cz-stamp, cz-warn) */
+/* Окно сравнения «Другие решения / Amnezia Cloud Hosting» (классы cz-cmp, cz-cons, cz-stamp, cz-warn) */
 .vp-doc .cz-cmp{--cz-warn-fill:#f59e0b;--cz-warn-text:#92400e;position:relative;margin:22px 0;color:var(--vp-c-text-1)}
 html.dark .vp-doc .cz-cmp{--cz-warn-fill:#fbbf24;--cz-warn-text:#fcd34d}
 .vp-doc .cz-cmp *{box-sizing:border-box}

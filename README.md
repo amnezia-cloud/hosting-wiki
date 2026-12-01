@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/public/logo.png" alt="Amnezia Hosting" width="72" />
+<img src="docs/public/logo.png" alt="Amnezia Cloud Hosting" width="72" />
 
-# Amnezia Hosting Wiki
+# Amnezia Cloud Hosting Wiki
 
-**База знаний для клиентов Amnezia Hosting** — как подключиться к серверу,
+**База знаний для клиентов Amnezia Cloud Hosting** — как подключиться к серверу,
 настроить свой VPN и разобраться, если что-то не работает.
 
 [**📖 Открыть вики → wiki.amnezia.host**](https://wiki.amnezia.host)
@@ -83,7 +83,7 @@ docs/
 
 <div align="center">
 
-<sub>**English:** knowledge base for Amnezia Hosting customers — server access, VPN setup,
+<sub>**English:** knowledge base for Amnezia Cloud Hosting customers — server access, VPN setup,
 and troubleshooting. Read it at [wiki.amnezia.host/en/](https://wiki.amnezia.host/en/).
 Suggestions and corrections are welcome via issues and pull requests.</sub>
 

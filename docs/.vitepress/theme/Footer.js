@@ -29,11 +29,7 @@ export default {
       return h('footer', { class: 'amz-footer' }, [
         h('div', { class: 'amz-footer__inner' }, [
           h('a', { class: 'amz-footer__brand', href: withBase(home) }, [
-            h('img', { src: withBase('/logo.png'), alt: '', width: 56, height: 56 }),
-            h('span', { class: 'amz-footer__brand-name' }, [
-              'Amnezia',
-              h('span', null, 'Hosting')
-            ])
+            h('img', { class: 'amz-footer__logo', src: withBase('/logo-cloud-hosting.svg'), alt: 'Amnezia Cloud Hosting', width: 200, height: 118 })
           ]),
           h('div', { class: 'amz-footer__cols' },
             data.columns.map((col) =>

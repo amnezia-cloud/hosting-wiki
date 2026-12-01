@@ -1,6 +1,6 @@
 ---
 title: Какой тариф выбрать
-description: Сколько человек потянет каждый тариф Amnezia Hosting на AmneziaWG и XRay, чем отличаются соседние тарифы и какой выбрать под VPN, бота, сайт или CI.
+description: Сколько человек потянет каждый тариф Amnezia Cloud Hosting на AmneziaWG и XRay, чем отличаются соседние тарифы и какой выбрать под VPN, бота, сайт или CI.
 head:
   - - meta
     - name: keywords

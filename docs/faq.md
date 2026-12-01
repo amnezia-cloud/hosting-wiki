@@ -4,7 +4,7 @@ description: "Указатель по всем вопросам: подключ�
 head:
   - - meta
     - name: keywords
-      content: faq, частые вопросы, помощь, решение проблем, amnezia hosting, поддержка
+      content: faq, частые вопросы, помощь, решение проблем, amnezia cloud hosting, amnezia hosting, поддержка
 ---
 
 # ❓ Частые вопросы
