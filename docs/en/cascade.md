@@ -186,11 +186,21 @@ In Amnezia VPN, tap **«+»** and fill in:
 - **SSH username** — `root`;
 - **Password** — the same as before.
 
-Tap **Continue**, choose **Automatic**, and wait for it to finish.
+Tap **Continue**.
 
 <figure class="cz-shot"><img src="/img/cascade/09.webp" alt="The address field (1) gets the Cascade SSH address and the port from the TCP line (2)" decoding="async"><figcaption>The address field (1) gets the Cascade SSH address and the port from the TCP line (2)</figcaption></figure>
 
-<div class="cz-row cz-row-2"><figure class="cz-shot"><img src="/img/cascade/10.webp" alt="Choose “Automatic”" decoding="async"><figcaption>Choose “Automatic”</figcaption></figure><figure class="cz-shot"><img src="/img/cascade/11.webp" alt="The app connects to the server through Cascade" decoding="async"><figcaption>The app connects to the server through Cascade</figcaption></figure></div>
+::: warning Do not install the protocol again
+AmneziaWG is already installed on the server, so **do not choose “Automatic”** and **do not tap the install icons** next to the protocols. Installing again can break the AmneziaWG that is already working, or change its port, and your connections will stop working. Instead, pull in what is already installed, using the steps below.
+:::
+
+1. On the “Choose installation type” screen, tap **Skip setup** («Пропустить настройку»).
+2. The server appears in the list with the status **Not installed** — that is expected. Open its settings with the gear icon next to the server.
+3. Open the **Management** tab («Управление») and tap **Check the server for previously installed Amnezia services** («Проверить сервер на наличие ранее установленных сервисов Amnezia»). Wait for it to finish: the app will find the AmneziaWG that is already installed and add it.
+
+<div class="cz-row cz-row-2"><figure class="cz-shot"><img src="/img/cascade/10.webp" alt="Tap “Skip setup” (1)" decoding="async"><figcaption>Tap “Skip setup” (1)</figcaption></figure><figure class="cz-shot"><img src="/img/cascade/11.webp" alt="Open the server settings: the gear icon (1)" decoding="async"><figcaption>Open the server settings: the gear icon (1)</figcaption></figure></div>
+
+<div class="cz-row cz-row-1"><figure class="cz-shot"><img src="/img/cascade/16.webp" alt="The “Management” tab (1), then “Check the server for previously installed Amnezia services” (2)" decoding="async"><figcaption>The “Management” tab (1), then “Check the server for previously installed Amnezia services” (2)</figcaption></figure></div>
 
 ### Enter Cascade in the AmneziaWG settings {#cz-step-5}
 
