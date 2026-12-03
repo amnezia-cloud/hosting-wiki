@@ -757,6 +757,21 @@
     "ip": "109.70.26.37"
   },
   {
+    "hostname": "ad.adriver.ru",
+    "ips": [
+      "195.209.109.118",
+      "195.209.109.112",
+      "195.209.109.115",
+      "195.209.109.111",
+      "195.209.109.117",
+      "195.209.109.10",
+      "195.209.109.114",
+      "195.209.109.11",
+      "195.209.109.113"
+    ],
+    "ip": "195.209.109.118"
+  },
+  {
     "hostname": "ad.mail.ru",
     "ips": [
       "155.212.203.195"
@@ -842,6 +857,13 @@
       "185.62.202.29"
     ],
     "ip": "185.62.202.29"
+  },
+  {
+    "hostname": "ads.adfox.ru",
+    "ips": [
+      "77.88.21.179"
+    ],
+    "ip": "77.88.21.179"
   },
   {
     "hostname": "ads.dahlmessenger.com",
@@ -1427,6 +1449,13 @@
     "ip": "178.154.202.14"
   },
   {
+    "hostname": "api.acquisition-gwe.plus.kinopoisk.ru",
+    "ips": [
+      "5.45.196.40"
+    ],
+    "ip": "5.45.196.40"
+  },
+  {
     "hostname": "api.carrotquest.app",
     "ips": [
       "82.202.218.100",
@@ -1452,6 +1481,13 @@
       "95.213.158.107"
     ],
     "ip": "82.202.218.100"
+  },
+  {
+    "hostname": "api.events.plus.yandex.net",
+    "ips": [
+      "87.250.254.191"
+    ],
+    "ip": "87.250.254.191"
   },
   {
     "hostname": "api.mindbox.cloud",
@@ -1737,6 +1773,13 @@
       "193.222.109.106"
     ],
     "ip": "193.222.109.106"
+  },
+  {
+    "hostname": "avatars.mds.yandex.net",
+    "ips": [
+      "87.250.247.183"
+    ],
+    "ip": "87.250.247.183"
   },
   {
     "hostname": "aversbank.ru",
@@ -2386,6 +2429,13 @@
     "ip": "91.206.127.208"
   },
   {
+    "hostname": "browser-updater.yandex.net",
+    "ips": [
+      "93.158.134.121"
+    ],
+    "ip": "93.158.134.121"
+  },
+  {
     "hostname": "bryansk.ru",
     "ips": [
       "91.107.121.47"
@@ -2551,6 +2601,13 @@
     "hostname": "cdnmail.ru",
     "ips": [],
     "ip": ""
+  },
+  {
+    "hostname": "cdnrrviubnyuntopbez5.svc.cdn.yandex.net",
+    "ips": [
+      "37.9.64.225"
+    ],
+    "ip": "37.9.64.225"
   },
   {
     "hostname": "cdnvideo.ru",
@@ -4290,6 +4347,27 @@
     "ip": "158.160.244.143"
   },
   {
+    "hostname": "ext-strm-rugoj01rtk-01.strm.yandex.net",
+    "ips": [
+      "95.167.135.5"
+    ],
+    "ip": "95.167.135.5"
+  },
+  {
+    "hostname": "ext-strm-rusam01rtk-01.strm.yandex.net",
+    "ips": [
+      "185.205.130.53"
+    ],
+    "ip": "185.205.130.53"
+  },
+  {
+    "hostname": "ext-strm-rusam02rtk-01.strm.yandex.net",
+    "ips": [
+      "185.205.130.37"
+    ],
+    "ip": "185.205.130.37"
+  },
+  {
     "hostname": "f6.dev",
     "ips": [
       "82.202.250.76",
@@ -4340,6 +4418,16 @@
       "87.250.251.188"
     ],
     "ip": "87.250.251.188"
+  },
+  {
+    "hostname": "favicon.yandex.net",
+    "ips": [
+      "93.158.134.36",
+      "213.180.204.36",
+      "77.88.21.36",
+      "87.250.250.36"
+    ],
+    "ip": "93.158.134.36"
   },
   {
     "hostname": "ferra.ru",
@@ -4871,6 +4959,13 @@
       "178.248.234.88"
     ],
     "ip": "178.248.234.88"
+  },
+  {
+    "hostname": "graphql.kinopoisk.ru",
+    "ips": [
+      "77.88.21.175"
+    ],
+    "ip": "77.88.21.175"
   },
   {
     "hostname": "green-box-tv.com",
@@ -5584,6 +5679,13 @@
       "87.250.251.119"
     ],
     "ip": "87.250.250.119"
+  },
+  {
+    "hostname": "ingest.monium.yandex",
+    "ips": [
+      "213.180.204.177"
+    ],
+    "ip": "213.180.204.177"
   },
   {
     "hostname": "ingobank.ru",
@@ -7705,6 +7807,13 @@
     "ip": ""
   },
   {
+    "hostname": "mdd.yandex.net",
+    "ips": [
+      "93.158.134.140"
+    ],
+    "ip": "93.158.134.140"
+  },
+  {
     "hostname": "mdr.ksn.kaspersky-labs.com",
     "ips": [
       "193.238.132.71",
@@ -9572,6 +9681,13 @@
     "ip": "84.252.146.51"
   },
   {
+    "hostname": "payment-widget.plus.kinopoisk.ru",
+    "ips": [
+      "87.250.250.136"
+    ],
+    "ip": "87.250.250.136"
+  },
+  {
     "hostname": "payment.ru",
     "ips": [],
     "ip": ""
@@ -9887,6 +10003,13 @@
       "91.215.42.85"
     ],
     "ip": "91.215.42.85"
+  },
+  {
+    "hostname": "privacy-cs.mail.ru",
+    "ips": [
+      "95.163.52.89"
+    ],
+    "ip": "95.163.52.89"
   },
   {
     "hostname": "private-banking.ru",
@@ -12495,6 +12618,13 @@
     "ip": "185.243.86.7"
   },
   {
+    "hostname": "static-mon.yandex.net",
+    "ips": [
+      "87.250.251.92"
+    ],
+    "ip": "87.250.251.92"
+  },
+  {
     "hostname": "static-storage.net",
     "ips": [
       "87.250.251.92"
@@ -12557,6 +12687,41 @@
       "109.238.88.146"
     ],
     "ip": "109.238.88.146"
+  },
+  {
+    "hostname": "strm-m9-148.strm.yandex.net",
+    "ips": [
+      "37.9.111.145"
+    ],
+    "ip": "37.9.111.145"
+  },
+  {
+    "hostname": "strm-mar-144.strm.yandex.net",
+    "ips": [
+      "37.9.101.204"
+    ],
+    "ip": "37.9.101.204"
+  },
+  {
+    "hostname": "strm-mar-154.strm.yandex.net",
+    "ips": [
+      "37.9.101.138"
+    ],
+    "ip": "37.9.101.138"
+  },
+  {
+    "hostname": "strm-mar-160.strm.yandex.net",
+    "ips": [
+      "37.9.101.140"
+    ],
+    "ip": "37.9.101.140"
+  },
+  {
+    "hostname": "strm.yandex.ru",
+    "ips": [
+      "87.250.254.45"
+    ],
+    "ip": "87.250.254.45"
   },
   {
     "hostname": "stv.ru",
@@ -14946,6 +15111,13 @@
     "ip": "194.1.214.251"
   },
   {
+    "hostname": "widgets.kinopoisk.ru",
+    "ips": [
+      "87.250.250.199"
+    ],
+    "ip": "87.250.250.199"
+  },
+  {
     "hostname": "wieldberris.ru",
     "ips": [
       "194.1.214.251"
@@ -15292,6 +15464,13 @@
     "ip": ""
   },
   {
+    "hostname": "www.kinopoisk.ru",
+    "ips": [
+      "213.180.199.9"
+    ],
+    "ip": "213.180.199.9"
+  },
+  {
     "hostname": "www.miwifi.com",
     "ips": [
       "138.113.158.123",
@@ -15308,6 +15487,14 @@
       "99.83.191.32"
     ],
     "ip": "75.2.84.193"
+  },
+  {
+    "hostname": "www.tns-counter.ru",
+    "ips": [
+      "194.226.130.227",
+      "194.226.130.226"
+    ],
+    "ip": "194.226.130.227"
   },
   {
     "hostname": "x5.ai",
@@ -16498,6 +16685,13 @@
       "213.165.196.237"
     ],
     "ip": "213.165.196.135"
+  },
+  {
+    "hostname": "yccdn-test.cdn.yandex.net",
+    "ips": [
+      "188.72.103.4"
+    ],
+    "ip": "188.72.103.4"
   },
   {
     "hostname": "yccdn.ru",
