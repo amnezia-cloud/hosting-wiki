@@ -136,7 +136,8 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon.png' }],
     ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/logo.png' }],
-    ['script', { defer: '', src: 'https://cloud.umami.is/script.js', 'data-website-id': '9120be9d-2d3f-4937-8745-7f59bbfd2b53', 'data-exclude-hash': 'true' }],
+    ['script', {}, "window.umamiBeforeSend=function(t,p){if(p&&p.url){p.url=p.url.replace(/\\/index(\\.html)?(?=$|[?#])/,'/').replace(/\\.html(?=$|[?#])/,'');}return p;};"],
+    ['script', { defer: '', src: 'https://cloud.umami.is/script.js', 'data-website-id': '9120be9d-2d3f-4937-8745-7f59bbfd2b53', 'data-exclude-hash': 'true', 'data-before-send': 'umamiBeforeSend' }],
     // Основные начертания IBM Plex Sans — чтобы текст не мигал системным шрифтом
     ['link', {
       rel: 'preload',
