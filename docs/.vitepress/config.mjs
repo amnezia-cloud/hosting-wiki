@@ -234,8 +234,7 @@ export default defineConfig({
                 homeText: '🚦 Раздельное туннелирование — настройте сразу',
                 badge: 'Новое'
               },
-              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' },
-              { text: '🌍 Виртуальные локации', link: '/virtual-location', homeText: '🌍 Виртуальные локации: IP другой страны на вашем сервере', badge: 'Новое' }
+              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' }
             ]
           },
           {
@@ -627,8 +626,7 @@ export default defineConfig({
                 homeText: '🚦 Split tunneling — set it up right away',
                 badge: 'New'
               },
-              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' },
-              { text: '🌍 Virtual locations', link: '/en/virtual-location', homeText: '🌍 Virtual locations: an IP from another country on your server', badge: 'New' }
+              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' }
             ]
           },
           {
