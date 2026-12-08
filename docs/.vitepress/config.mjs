@@ -234,7 +234,8 @@ export default defineConfig({
                 homeText: '🚦 Раздельное туннелирование — настройте сразу',
                 badge: 'Новое'
               },
-              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' }
+              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' },
+              { text: '🌍 Виртуальные локации', link: '/virtual-location', homeText: '🌍 Виртуальные локации: IP другой страны на вашем сервере', badge: 'Новое' }
             ]
           },
           {
@@ -477,6 +478,20 @@ export default defineConfig({
                   { text: 'Что можно сделать', link: '/geolocation#what-to-do' },
                   { text: 'Что делаем мы', link: '/geolocation#what-we-do' }
                 ]
+              },
+              {
+                text: '🌍 Виртуальные локации',
+                link: '/virtual-location',
+                collapsed: true,
+                items: [
+                  { text: 'Что это такое', link: '/virtual-location#what' },
+                  { text: 'Для чего нужна', link: '/virtual-location#use' },
+                  { text: 'Что вы получаете', link: '/virtual-location#limits' },
+                  { text: 'Как проверить страну', link: '/virtual-location#check' },
+                  { text: 'Как подключить', link: '/virtual-location#how' },
+                  { text: 'Доступные страны', link: '/virtual-location#countries' },
+                  { text: 'Частые вопросы', link: '/virtual-location#faq' }
+                ]
               }
             ]
           },
@@ -612,7 +627,8 @@ export default defineConfig({
                 homeText: '🚦 Split tunneling — set it up right away',
                 badge: 'New'
               },
-              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' }
+              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' },
+              { text: '🌍 Virtual locations', link: '/en/virtual-location', homeText: '🌍 Virtual locations: an IP from another country on your server', badge: 'New' }
             ]
           },
           {
@@ -852,6 +868,20 @@ export default defineConfig({
                   { text: 'How country detection works', link: '/en/geolocation#how-it-works' },
                   { text: 'What you can do', link: '/en/geolocation#what-to-do' },
                   { text: 'What we are doing', link: '/en/geolocation#what-we-do' }
+                ]
+              },
+              {
+                text: '🌍 Virtual locations',
+                link: '/en/virtual-location',
+                collapsed: true,
+                items: [
+                  { text: 'What it is', link: '/en/virtual-location#what' },
+                  { text: 'What it is for', link: '/en/virtual-location#use' },
+                  { text: 'What you get', link: '/en/virtual-location#limits' },
+                  { text: 'How to check the country', link: '/en/virtual-location#check' },
+                  { text: 'How to connect', link: '/en/virtual-location#how' },
+                  { text: 'Available countries', link: '/en/virtual-location#countries' },
+                  { text: 'FAQ', link: '/en/virtual-location#faq' }
                 ]
               }
             ]
