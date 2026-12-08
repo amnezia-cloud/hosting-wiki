@@ -220,13 +220,6 @@ export default defineConfig({
             homeIcon: '🚨',
             homeLead: 'Пункты с пометкой «Срочно» выполните в первую очередь',
             items: [
-              {
-                text: '🚨 Обновление сервера: CVE-2026-98432',
-                link: '/update-server',
-                homeText: '🚨 Обновите сервер: уязвимость CVE-2026-98432',
-                badge: 'Срочно',
-                hot: true
-              },
               { text: '🔀 Каскад', link: '/cascade', homeText: '🔀 Каскад: VPN снова работает без смены сервера', badge: 'Новое' },
               {
                 text: '🚦 Раздельное туннелирование',
@@ -234,7 +227,8 @@ export default defineConfig({
                 homeText: '🚦 Раздельное туннелирование — настройте сразу',
                 badge: 'Новое'
               },
-              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' }
+              { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' },
+              { text: '🌍 Виртуальные локации', link: '/virtual-location', homeText: '🌍 Виртуальные локации: IP другой страны на вашем сервере', badge: 'Новое' }
             ]
           },
           {
@@ -612,13 +606,6 @@ export default defineConfig({
             homeIcon: '🚨',
             homeLead: 'Do items marked “Urgent” first',
             items: [
-              {
-                text: '🚨 Server update: CVE-2026-98432',
-                link: '/en/update-server',
-                homeText: '🚨 Update your server: CVE-2026-98432 vulnerability',
-                badge: 'Urgent',
-                hot: true
-              },
               { text: '🔀 Cascade', link: '/en/cascade', homeText: '🔀 Cascade: VPN works again without changing the server', badge: 'New' },
               {
                 text: '🚦 Split tunneling',
@@ -626,7 +613,8 @@ export default defineConfig({
                 homeText: '🚦 Split tunneling — set it up right away',
                 badge: 'New'
               },
-              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' }
+              { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' },
+              { text: '🌍 Virtual locations', link: '/en/virtual-location', homeText: '🌍 Virtual locations: an IP from another country on your server', badge: 'New' }
             ]
           },
           {
