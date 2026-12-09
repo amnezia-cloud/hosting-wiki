@@ -133,7 +133,7 @@ DNS, WebRTC and the time zone must be checked separately: how, shown below.
 Connect to the server and check which country a service sees.
 
 ::: info Check with Amnezia CheckUp
-[Amnezia CheckUp](https://test.d11stcf4d5pr5k.amplifyapp.com/en/glass) shows what websites see about your connection: your public IP and its country, as well as DNS, IPv6 and WebRTC leaks. Open it with the VPN on: the IP country should match the chosen one, and there should be no leaks.
+[Amnezia CheckUp](https://storage.googleapis.com/amnezia/amnezia.org?m-path=/en/checkup) shows what websites see about your connection: your public IP and its country, as well as DNS, IPv6 and WebRTC leaks. Open it with the VPN on: the IP country should match the chosen one, and there should be no leaks.
 :::
 
 ## How to connect {#how}
