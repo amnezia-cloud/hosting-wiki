@@ -6,6 +6,40 @@
 export const STORIES = {
   ru: [
   {
+    "id": "vloc",
+    "title": "Виртуальные локации: IP другой страны",
+    "who": "Виртуальные локации",
+    "emoji": "🌍",
+    "grad": "c3",
+    "time": "0:40",
+    "slides": [
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🌍</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Виртуальные локации</h2>\n        <p class=\"rise d3\">IP другой страны — на вашем сервере.</p>"
+      ],
+      [
+        "bg2",
+        "<div class=\"k rise\">Идея</div>\n        <h2 class=\"rise d1\">Сервер в Нидерландах, IP — из нужной страны</h2>\n        <p class=\"rise d2\">Быстрое и стабильное соединение остаётся, а сайты видят адрес выбранной страны.</p>\n        <div class=\"grow\"><div class=\"big rise d3\">🌐</div></div>"
+      ],
+      [
+        "bg3",
+        "<div class=\"k rise\">Локации</div>\n        <h2 class=\"rise d1\">6 локаций на выбор</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>США</b><span>Лос-Анджелес</span></div>\n            <div class=\"rise d2\"><b>США</b><span>Нью-Йорк</span></div>\n            <div class=\"rise d3\"><b>Финляндия</b><span></span></div>\n            <div class=\"rise d4\"><b>Швейцария</b><span></span></div>\n            <div class=\"rise d4\"><b>Польша</b><span></span></div>\n            <div class=\"rise d4\"><b>Эстония</b><span></span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg4",
+        "<div class=\"k rise\">Для чего</div>\n        <h2 class=\"rise d1\">Одна услуга — разные задачи</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>Нейросети и разработка</b><span>постоянная геолокация без блокировок</span></div>\n            <div class=\"rise d2\"><b>Фриланс и верификация</b><span>меньше проблем с проверками аккаунта</span></div>\n            <div class=\"rise d3\"><b>Сервисы нужной страны</b><span>IP той страны, которая вам нужна</span></div>\n            <div class=\"rise d4\"><b>Проверка результата</b><span>в Amnezia CheckUp</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"k rise\">Уже есть сервер?</div>\n        <h2 class=\"rise d1\">Заменим на новый с&nbsp;IP нужной страны — 2,5&nbsp;$</h2>\n        <p class=\"rise d2\">Напишите в поддержку и укажите, IP-адрес какой страны вам нужен.</p>\n        <div class=\"grow\"><div class=\"big rise d3\">🔄</div></div>"
+      ],
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">⚡</div></div>\n        <div class=\"k rise d1\">Готово</div>\n        <h2 class=\"rise d2\">Выберите страну и подключайтесь</h2>\n        <p class=\"rise d3\" style=\"margin-bottom:18px\">Подробности, ограничения и правила — в статье.</p>\n        <div class=\"cta rise d4\">\n          <a class=\"p\" href=\"https://storage.googleapis.com/amnezia/host?m-path=/ru#tariffs\" target=\"_blank\" rel=\"noreferrer\">Заказать →</a>\n          <a class=\"s\" href=\"/virtual-location.html\">📖 Читать статью</a>\n        </div>\n        <button class=\"replay\" type=\"button\" data-next-story>Следующая история →</button>"
+      ]
+    ]
+  },
+  {
     "id": "cascade",
     "title": "Каскад: VPN без смены сервера",
     "who": "Каскад",
@@ -175,6 +209,40 @@ export const STORIES = {
   }
 ],
   en: [
+  {
+    "id": "vloc",
+    "title": "Virtual locations: an IP from another country",
+    "who": "Virtual locations",
+    "emoji": "🌍",
+    "grad": "c3",
+    "time": "0:40",
+    "slides": [
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🌍</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Virtual locations</h2>\n        <p class=\"rise d3\">An IP from another country — on your server.</p>"
+      ],
+      [
+        "bg2",
+        "<div class=\"k rise\">The idea</div>\n        <h2 class=\"rise d1\">Server in the Netherlands, IP from the country you need</h2>\n        <p class=\"rise d2\">You keep a fast, stable connection, and websites see the address of the country you chose.</p>\n        <div class=\"grow\"><div class=\"big rise d3\">🌐</div></div>"
+      ],
+      [
+        "bg3",
+        "<div class=\"k rise\">Locations</div>\n        <h2 class=\"rise d1\">6 locations to choose from</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>USA</b><span>Los Angeles</span></div>\n            <div class=\"rise d2\"><b>USA</b><span>New York</span></div>\n            <div class=\"rise d3\"><b>Finland</b><span></span></div>\n            <div class=\"rise d4\"><b>Switzerland</b><span></span></div>\n            <div class=\"rise d4\"><b>Poland</b><span></span></div>\n            <div class=\"rise d4\"><b>Estonia</b><span></span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg4",
+        "<div class=\"k rise\">What for</div>\n        <h2 class=\"rise d1\">One service — different tasks</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>AI and development</b><span>a constant location, fewer blocks</span></div>\n            <div class=\"rise d2\"><b>Freelance and verification</b><span>fewer problems with account checks</span></div>\n            <div class=\"rise d3\"><b>Services of the right country</b><span>the IP of the country you need</span></div>\n            <div class=\"rise d4\"><b>Check the result</b><span>in Amnezia CheckUp</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"k rise\">Already have a server?</div>\n        <h2 class=\"rise d1\">We will replace it with a new one with an&nbsp;IP of the right country — $2.5</h2>\n        <p class=\"rise d2\">Write to support and say which country's IP address you need.</p>\n        <div class=\"grow\"><div class=\"big rise d3\">🔄</div></div>"
+      ],
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">⚡</div></div>\n        <div class=\"k rise d1\">Done</div>\n        <h2 class=\"rise d2\">Pick a country and connect</h2>\n        <p class=\"rise d3\" style=\"margin-bottom:18px\">Details, limits and rules are in the article.</p>\n        <div class=\"cta rise d4\">\n          <a class=\"p\" href=\"https://storage.googleapis.com/amnezia/host?m-path=/en#tariffs\" target=\"_blank\" rel=\"noreferrer\">Order →</a>\n          <a class=\"s\" href=\"/en/virtual-location.html\">📖 Read the article</a>\n        </div>\n        <button class=\"replay\" type=\"button\" data-next-story>Next story →</button>"
+      ]
+    ]
+  },
     {
       "id": "cascade",
       "title": "Cascade: VPN without changing your server",
