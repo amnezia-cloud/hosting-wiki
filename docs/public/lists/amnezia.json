@@ -1192,6 +1192,11 @@
     "ip": "217.12.104.100"
   },
   {
+    "hostname": "alfabank.com",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "alfabank.ru",
     "ips": [
       "217.12.104.100"
@@ -1503,6 +1508,21 @@
       "84.252.130.113"
     ],
     "ip": "84.252.130.113"
+  },
+  {
+    "hostname": "api.ok.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "api.vk.com",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "api.vk.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "apiauto.ru",
@@ -2848,6 +2868,11 @@
     "ip": "35.71.177.55"
   },
   {
+    "hostname": "click.alfabank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "click.rustore.ru",
     "ips": [
       "217.20.157.129"
@@ -3463,6 +3488,11 @@
     "ip": "194.1.214.201"
   },
   {
+    "hostname": "disk.yandex.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "dixy.ru",
     "ips": [
       "178.248.233.46"
@@ -3889,6 +3919,11 @@
     "ip": "91.201.237.94"
   },
   {
+    "hostname": "e.mail.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "e.mindbox.ru",
     "ips": [],
     "ip": ""
@@ -4234,6 +4269,11 @@
   },
   {
     "hostname": "esforce.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "esia.gosuslugi.ru",
     "ips": [],
     "ip": ""
   },
@@ -5608,6 +5648,26 @@
       "185.71.64.201"
     ],
     "ip": "185.71.64.201"
+  },
+  {
+    "hostname": "id.sber.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "id.tbank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "id.vk.com",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "id.vk.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "ideco.dev",
@@ -7629,6 +7689,16 @@
     "ip": "141.8.134.77"
   },
   {
+    "hostname": "login.vk.com",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "login.vk.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "lovina.app",
     "ips": [],
     "ip": ""
@@ -7640,6 +7710,21 @@
       "185.73.195.108"
     ],
     "ip": "185.73.194.77"
+  },
+  {
+    "hostname": "m.ok.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "m.vk.com",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "m.vk.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "magadan.ru",
@@ -7678,6 +7763,11 @@
       "90.156.232.4"
     ],
     "ip": "185.180.201.1"
+  },
+  {
+    "hostname": "mail.yandex.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "mailicq.org",
@@ -7728,6 +7818,11 @@
       "87.250.250.22"
     ],
     "ip": "87.250.250.22"
+  },
+  {
+    "hostname": "market.yandex.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "marketing-info.wildberries.ru",
@@ -8455,6 +8550,11 @@
     "ip": "77.222.55.71"
   },
   {
+    "hostname": "music.yandex.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "mvideo.edna.io",
     "ips": [
       "91.213.158.233",
@@ -8515,6 +8615,11 @@
       "95.163.135.67"
     ],
     "ip": "45.66.97.60"
+  },
+  {
+    "hostname": "my.mail.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "my.router",
@@ -9097,6 +9202,16 @@
     "ip": ""
   },
   {
+    "hostname": "online.sberbank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "online.vtb.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "onlyjobs.ru",
     "ips": [
       "95.163.244.134"
@@ -9665,6 +9780,16 @@
       "95.167.139.6"
     ],
     "ip": "213.155.156.92"
+  },
+  {
+    "hostname": "passport.ya.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "passport.yandex.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "patriarchia.ru",
@@ -11791,6 +11916,11 @@
       "185.178.210.213"
     ],
     "ip": "185.178.210.213"
+  },
+  {
+    "hostname": "sbp.nspk.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "sbpvtb.ru",
@@ -14979,6 +15109,11 @@
     "ip": ""
   },
   {
+    "hostname": "web.alfabank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "webtypikon.ru",
     "ips": [
       "78.108.80.175"
@@ -15489,12 +15624,32 @@
     "ip": "75.2.84.193"
   },
   {
+    "hostname": "www.sberbank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "www.tbank.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
+    "hostname": "www.tinkoff.ru",
+    "ips": [],
+    "ip": ""
+  },
+  {
     "hostname": "www.tns-counter.ru",
     "ips": [
       "194.226.130.227",
       "194.226.130.226"
     ],
     "ip": "194.226.130.227"
+  },
+  {
+    "hostname": "www.vtb.ru",
+    "ips": [],
+    "ip": ""
   },
   {
     "hostname": "x5.ai",
