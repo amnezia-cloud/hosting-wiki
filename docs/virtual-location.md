@@ -121,7 +121,7 @@ onUnmounted(() => { cleanup && cleanup() })
 
 - Это IP дата-центра, а не домашний (не резидентный).
 - Сохранность аккаунта и проверки на платформах зависят и от платежа, поведения и отпечатка браузера, а не только от IP.
-- IP-базы обновляются не сразу: после заказа часть баз может ещё показывать старую страну.
+- IP-базы обновляются не сразу: после заказа часть баз может ещё показывать старую страну. [Подробнее](#check).
 
 </div>
 </div>
@@ -135,6 +135,22 @@ DNS, WebRTC и часовой пояс нужно проверять отдел�
 ::: info Проверка в Amnezia CheckUp
 [Amnezia CheckUp](https://amnezia.org/ru/checkup) показывает, что сайты видят о вашем подключении: публичный IP и его страну, а также утечки DNS, IPv6 и WebRTC. Откройте его с включённым VPN: страна IP должна совпасть с выбранной, а утечек быть не должно.
 :::
+
+<div class="vl-geo">
+
+::: details Почему некоторые сервисы могут показывать другую страну
+Мы закрепляем страну IP-адреса в реестре RIPE и публикуем её в файле Geofeed как владелец сети. Эти данные используют крупные GeoIP-базы, например MaxMind, IP2Location и DB-IP, поэтому большинство сервисов показывают выбранную страну.
+
+Единого источника геолокации не существует: часть сервисов берёт страну из собственных баз или других источников и обновляет их с задержкой. Мы не можем повлиять на то, как конкретный сервис определяет страну.
+
+**Если нужный вам сервис показывает другую страну:**
+
+1. Откройте Amnezia CheckUp и сравните результат с другими GeoIP-сервисами: если большинство показывает выбранную страну, адрес настроен правильно.
+2. Подождите: базы обновляются не сразу, особенно после заказа.
+3. Если сервис по-прежнему показывает не ту страну, напишите в [поддержку](/support): укажите сервис и что он показывает, мы посмотрим, что можно сделать.
+:::
+
+</div>
 
 ## Как подключить {#how}
 
@@ -198,6 +214,10 @@ DNS, WebRTC и часовой пояс нужно проверять отдел�
 
 ::: details Не просядет ли пинг из-за другой страны IP?
 Нет. Сервер физически находится в Нидерландах, а страна IP определяется по базам адресов и не меняет маршрут трафика. Пинг и скорость будут такими же, как у обычного нидерландского сервера, и не будут зависеть от выбранной страны.
+:::
+
+::: details Почему сервис показывает не ту страну?
+Страну IP мы закрепляем в реестре RIPE и в файле Geofeed, и большинство GeoIP-баз её показывают. Но часть сервисов берёт страну из собственных источников и обновляет их с задержкой. Что проверить и что делать, написано [выше](#check).
 :::
 
 ::: details Можно ли перейти на виртуальную локацию, если у меня уже есть сервер?
@@ -426,4 +446,16 @@ html.dark .vl-two-note > p:first-child strong { color: #fbbf24; }
 
 .vp-doc._virtual-location details.details > :not(summary) { margin-left: 0 !important; margin-right: 0 !important; padding: 0 18px !important; box-sizing: border-box; }
 .vp-doc._virtual-location details.details > :not(summary):last-child { padding-bottom: 4px !important; }
+
+.vp-doc._virtual-location .vl-geo { margin: 16px 0; }
+.vp-doc._virtual-location .vl-geo details.details { border-color: rgba(245, 158, 11, .45); background: color-mix(in srgb, #f59e0b 8%, var(--vp-c-bg)); }
+.vp-doc._virtual-location .vl-geo details.details:hover, .vp-doc._virtual-location .vl-geo details.details[open] { border-color: rgba(245, 158, 11, .75); }
+.vp-doc._virtual-location .vl-geo details.details > summary::after { background: rgba(245, 158, 11, .2); color: #b45309; }
+html.dark .vp-doc._virtual-location .vl-geo details.details > summary::after { color: #fbbf24; }
+
+.vp-doc._virtual-location .vl-geo details.details > summary { padding: 14px 18px 14px 46px; }
+.vp-doc._virtual-location .vl-geo details.details > summary::after { display: none; }
+.vp-doc._virtual-location .vl-geo details.details > summary::before { content: "›"; position: absolute; left: 14px; top: 50%; width: 24px; height: 24px; margin-top: -12px; display: grid; place-items: center; border-radius: 50%; background: rgba(245, 158, 11, .2); color: #b45309; font-size: 22px; font-weight: 700; line-height: 1; padding-bottom: 3px; box-sizing: border-box; transition: transform .2s ease; }
+html.dark .vp-doc._virtual-location .vl-geo details.details > summary::before { color: #fbbf24; }
+.vp-doc._virtual-location .vl-geo details.details[open] > summary::before { transform: rotate(90deg); }
 </style>

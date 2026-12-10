@@ -121,7 +121,7 @@ How search results, ads, prices and content availability look in another country
 
 - This is a data center IP, not a home (non-residential) one.
 - Account safety and platform checks also depend on payment, behavior and browser fingerprint, not only on the IP.
-- IP databases do not update instantly: after an order some databases may still show the old country.
+- IP databases do not update instantly: after an order some databases may still show the old country. [More](#check).
 
 </div>
 </div>
@@ -135,6 +135,22 @@ Connect to the server and check which country a service sees.
 ::: info Check with Amnezia CheckUp
 [Amnezia CheckUp](https://amnezia.org/en/checkup) shows what websites see about your connection: your public IP and its country, as well as DNS, IPv6 and WebRTC leaks. Open it with the VPN on: the IP country should match the chosen one, and there should be no leaks.
 :::
+
+<div class="vl-geo">
+
+::: details Why some services may show a different country
+We pin the country of the IP address in the RIPE registry and in the Geofeed file that we publish as the network owner. Major GeoIP databases, for example MaxMind, IP2Location and DB-IP, use this data, so most services show the chosen country.
+
+There is no single source of geolocation: some services take the country from their own databases or other sources and update them with a delay. We cannot influence how a particular service determines the country.
+
+**If a service you need shows a different country:**
+
+1. Open Amnezia CheckUp and compare the result with other GeoIP services: if most of them show the chosen country, the address is set up correctly.
+2. Wait: databases do not update instantly, especially after an order.
+3. If the service still shows the wrong country, write to [support](/en/support): say which service it is and what it shows, and we will see what can be done.
+:::
+
+</div>
 
 ## How to connect {#how}
 
@@ -198,6 +214,10 @@ We do not guarantee or promise that. The state of an account depends on the serv
 
 ::: details Will ping suffer because the IP is from another country?
 No. The server is physically located in the Netherlands, and the IP country is determined by address databases and does not change the traffic route. Ping and speed will be the same as on a regular Dutch server and do not depend on the chosen country.
+:::
+
+::: details Why does a service show the wrong country?
+We pin the country of the IP in the RIPE registry and in the Geofeed file, and most GeoIP databases show it. But some services take the country from their own sources and update them with a delay. What to check and what to do is described [above](#check).
 :::
 
 ::: details Can I move to a virtual location if I already have a server?
@@ -426,4 +446,16 @@ html.dark .vl-two-note > p:first-child strong { color: #fbbf24; }
 
 .vp-doc[class*='_virtual-location'] details.details > :not(summary) { margin-left: 0 !important; margin-right: 0 !important; padding: 0 18px !important; box-sizing: border-box; }
 .vp-doc[class*='_virtual-location'] details.details > :not(summary):last-child { padding-bottom: 4px !important; }
+
+.vp-doc[class*='_virtual-location'] .vl-geo { margin: 16px 0; }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details { border-color: rgba(245, 158, 11, .45); background: color-mix(in srgb, #f59e0b 8%, var(--vp-c-bg)); }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details:hover, .vp-doc[class*='_virtual-location'] .vl-geo details.details[open] { border-color: rgba(245, 158, 11, .75); }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details > summary::after { background: rgba(245, 158, 11, .2); color: #b45309; }
+html.dark .vp-doc[class*='_virtual-location'] .vl-geo details.details > summary::after { color: #fbbf24; }
+
+.vp-doc[class*='_virtual-location'] .vl-geo details.details > summary { padding: 14px 18px 14px 46px; }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details > summary::after { display: none; }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details > summary::before { content: "›"; position: absolute; left: 14px; top: 50%; width: 24px; height: 24px; margin-top: -12px; display: grid; place-items: center; border-radius: 50%; background: rgba(245, 158, 11, .2); color: #b45309; font-size: 22px; font-weight: 700; line-height: 1; padding-bottom: 3px; box-sizing: border-box; transition: transform .2s ease; }
+html.dark .vp-doc[class*='_virtual-location'] .vl-geo details.details > summary::before { color: #fbbf24; }
+.vp-doc[class*='_virtual-location'] .vl-geo details.details[open] > summary::before { transform: rotate(90deg); }
 </style>
