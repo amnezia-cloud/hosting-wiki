@@ -19,8 +19,8 @@ head:
   <div class="ny-body">
     <div class="ny-kicker">🎄 Новогодняя акция</div>
     <h2 class="ny-title">Скидка 20% на тарифы от&nbsp;Pro до&nbsp;Ultra</h2>
-    <p class="ny-text">Укажите промокод при заказе тарифа Pro, Power, Max или Ultra и получите скидку 20%.</p>
-    <div class="ny-plans"><span>Pro</span><span>Power</span><span>Max</span><span>Ultra</span></div>
+    <p class="ny-text">Укажите промокод при заказе тарифа Pro, Pro Plus, Power, Max или Ultra и получите скидку 20%.</p>
+    <div class="ny-plans"><span>Pro</span><span>Pro Plus</span><span>Power</span><span>Max</span><span>Ultra</span></div>
     <div class="ny-row">
       <div class="ny-code"><span class="ny-label">Промокод</span><b>HAPPYNEWCLOUD</b></div>
       <button type="button" class="ny-copy" data-umami-event="ny-promo-copy" onclick="try{navigator.clipboard.writeText('HAPPYNEWCLOUD')}catch(e){};this.textContent='Скопировано ✓'">Скопировать</button>

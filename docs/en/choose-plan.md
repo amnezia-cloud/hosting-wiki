@@ -19,8 +19,8 @@ Below is how many people each plan handles comfortably and what that depends on.
   <div class="ny-body">
     <div class="ny-kicker">🎄 New Year offer</div>
     <h2 class="ny-title">20% off plans from&nbsp;Pro to&nbsp;Ultra</h2>
-    <p class="ny-text">Enter the promo code when ordering a Pro, Power, Max or Ultra plan and get 20% off.</p>
-    <div class="ny-plans"><span>Pro</span><span>Power</span><span>Max</span><span>Ultra</span></div>
+    <p class="ny-text">Enter the promo code when ordering a Pro, Pro Plus, Power, Max or Ultra plan and get 20% off.</p>
+    <div class="ny-plans"><span>Pro</span><span>Pro Plus</span><span>Power</span><span>Max</span><span>Ultra</span></div>
     <div class="ny-row">
       <div class="ny-code"><span class="ny-label">Promo code</span><b>HAPPYNEWCLOUD</b></div>
       <button type="button" class="ny-copy" data-umami-event="ny-promo-copy" onclick="try{navigator.clipboard.writeText('HAPPYNEWCLOUD')}catch(e){};this.textContent='Copied ✓'">Copy</button>
