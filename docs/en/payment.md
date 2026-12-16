@@ -1,4 +1,3 @@
-[en-payment.md](https://github.com/user-attachments/files/36454502/en-payment.md)
 ---
 title: How to Pay for the Hosting
 description: Amnezia Hosting payment methods — SBP, SberPay, Russian and international cards, cryptocurrency. How to pay an invoice in the client area and what to do if a payment fails.
