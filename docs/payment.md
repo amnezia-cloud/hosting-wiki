@@ -1,4 +1,3 @@
-[payment.md](https://github.com/user-attachments/files/36454478/payment.md)
 ---
 title: Как оплатить хостинг
 description: Способы оплаты Amnezia Hosting — СБП, SberPay, российские и международные карты, криптовалюта. Инструкция по оплате счёта в личном кабинете и что делать, если платёж не прошёл.
