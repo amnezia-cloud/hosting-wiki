@@ -1,4 +1,4 @@
-[en-payment.md](https://github.com/user-attachments/files/36452453/en-payment.md)
+[en-payment.md](https://github.com/user-attachments/files/36454502/en-payment.md)
 ---
 title: How to Pay for the Hosting
 description: Amnezia Hosting payment methods — SBP, SberPay, Russian and international cards, cryptocurrency. How to pay an invoice in the client area and what to do if a payment fails.
@@ -87,7 +87,7 @@ The billing period is changed by support: **[How to change the billing period](/
 You can top up the credit balance in advance with a single payment.
 
 1.  Open your client area at **[my.amnezia.host](https://storage.googleapis.com/amnezia/my.host)** → “Billing” → “Add Funds”.
-2.  Enter the amount in US dollars. The minimum is **$10**, the maximum per top-up is **$1000**, and the maximum balance is **$3000**.
+2.  Enter the amount in US dollars. The minimum is **$10** and the maximum balance is **$1000**.
 3.  In the “Payment method” drop-down list, choose the option you want.
 4.  Click “Add Funds” and complete the payment on the payment system’s page.
 
