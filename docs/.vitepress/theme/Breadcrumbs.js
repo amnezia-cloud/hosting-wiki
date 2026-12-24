@@ -42,7 +42,7 @@ export default {
       if (frontmatter.value.layout === 'home') return null
 
       const path = '/' + (page.value.relativePath || '').replace(/\.md$/, '').replace(/(^|\/)index$/, '$1')
-      const trail = findTrail(theme.value.sidebar, path)
+      const trail = findTrail(theme.value.crumbGroups || theme.value.sidebar, path)
       const home = localeIndex.value === 'root' ? '/' : `/${localeIndex.value}/`
       const homeLabel = localeIndex.value === 'en' ? 'Home' : 'Главная'
 
