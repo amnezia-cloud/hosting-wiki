@@ -59,7 +59,7 @@ Save whatever you will want to restore:
     ```bash
     apt update && apt upgrade -y
     ```
-6.  Set up the VPN again — **[VPN Setup](/en/vpn-setup)**.
+6.  Set up the VPN again — **[Quick Start](/en/quick-start)**.
 
 ## Older servers: replacement through support {#legacy}
 
@@ -75,6 +75,6 @@ Do not press the control buttons repeatedly — it only complicates diagnostics.
 
 ## After the reinstall {#after}
 
-*   Update the system and reinstall the protocols: **[Quick Start](/en/commands)**, **[VPN Setup](/en/vpn-setup)**.
+*   Update the system and reinstall the protocols: **[Server management and SSH](/en/server-management)**, **[Quick Start](/en/quick-start)**.
 *   Basic hardening for the fresh server: **[Server Security](/en/security)**.
 *   Hand out new keys to your users — the old ones no longer work.

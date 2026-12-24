@@ -13,7 +13,7 @@ Classic WireGuard is very fast, but its handshake has a recognizable structure t
 
 The easiest way is not to configure AWG manually but to deploy it through the official **AmneziaVPN** app — all obfuscation parameters are chosen automatically:
 
-1. Install AmneziaVPN and add your server (see **[VPN Setup](/en/vpn-setup)**).
+1. Install AmneziaVPN and add your server (see **[Quick Start](/en/quick-start)**).
 2. On the protocols tab, click **"Install"** next to **AmneziaWG**.
 3. Connect. Done.
 

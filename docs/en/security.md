@@ -1,5 +1,5 @@
 ---
-title: "Server Security"
+title: "Server Security and Root Password"
 description: "Basic VPS protection: updates, a separate user, changing the SSH port, key-based login, the UFW firewall, and fail2ban."
 head:
   - - meta
@@ -256,7 +256,7 @@ passwd                      # change the password
 openssl rand -base64 18     # generate a strong one
 ```
 
-More on which password is used where — **[How to change the root password](/en/root-password)**.
+More on which password is used where — **[How to change the root password](/en/security#root-password)**.
 
 ## 8. Monitoring {#monitoring}
 
@@ -270,4 +270,38 @@ More on which password is used where — **[How to change the root password](/en
 
 ::: tip Fewer services, less risk
 Do not install software or panels you do not need for the VPN. The fewer exposed services, the smaller the attack surface.
+:::
+
+## 🔑 How to Change the Root Password {#root-password}
+
+### If you still have access {#passwd}
+
+Connect over SSH and run:
+
+```bash
+passwd
+```
+
+The system asks for the new password twice. Characters do not appear while typing — that is normal. The change takes effect immediately, no reconnection needed.
+
+### If the password is lost {#reset}
+
+The password can be reissued with the **Reset Password** button on the server card at **[my.amnezia.host](https://my.amnezia.host)**. Shut the server down with **Shutdown** first.
+
+::: danger Check when your server was issued
+`Reset Password` only works on servers issued **on or after 20 July 2026**. On older VPS the button puts the server into **Bad State** and it has to be replaced by support. Details — **[Reinstalling the OS](/en/reinstall#check)**.
+
+If your server predates that date and the password is lost, do not press the button — open a ticket instead.
+:::
+
+### Which password is which {#which-password}
+
+| Password | Where it is used |
+| :--- | :--- |
+| **Root (SSH) password** | Connecting to the server over SSH, adding the server to the AmneziaVPN app |
+| **Client area password** | Signing in to my.amnezia.host, invoices, server actions |
+| **3X-UI panel password** | Signing in to the web panel; recoverable on the server with `x-ui settings` |
+
+::: warning Passwords are never sent over
+Support never asks for your root password. Do not paste passwords into a ticket or chat — if one has already been sent, change it with `passwd`.
 :::

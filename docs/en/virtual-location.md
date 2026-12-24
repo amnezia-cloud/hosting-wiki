@@ -133,7 +133,7 @@ DNS, WebRTC and the time zone must be checked separately: how, shown below.
 Connect to the server and check which country a service sees.
 
 ::: info Check with Amnezia CheckUp
-[Amnezia CheckUp](https://amnezia.org/en/checkup) shows what websites see about your connection: your public IP and its country, as well as DNS, IPv6 and WebRTC leaks. Open it with the VPN on: the IP country should match the chosen one, and there should be no leaks.
+[Amnezia CheckUp](https://amnezia.org/checkup) shows what websites see about your connection: your public IP and its country, as well as DNS, IPv6 and WebRTC leaks. Open it with the VPN on: the IP country should match the chosen one, and there should be no leaks.
 :::
 
 <div class="vl-geo">
@@ -160,7 +160,7 @@ There are two ways, choose yours.
 
 1. Choose the IP country when ordering a server on [our website](https://storage.googleapis.com/amnezia/host?m-path=/en#tariffs).
 2. Pay and wait for an email with the server details (usually a few minutes).
-3. Install the VPN on the server: [step-by-step guide](/en/vpn-setup).
+3. Install the VPN on the server: [step-by-step guide](/en/quick-start).
 4. Run the checks from the section above.
 
 **You already have a server**
@@ -169,7 +169,7 @@ If you already have a server, we will replace it with a new one with an IP of th
 
 1. Contact [support](/en/support) and tell us which country's IP address you need.
 2. We will replace your server with a new one with an IP of that country.
-3. Install the VPN on the new server: [step-by-step guide](/en/vpn-setup). Issue new configurations to your clients.
+3. Install the VPN on the new server: [step-by-step guide](/en/quick-start). Issue new configurations to your clients.
 4. Run the checks from the section above.
 
 Plans and features are the same as on regular servers, only the IP country differs. The page [«Which plan to choose»](https://storage.googleapis.com/amnezia/wiki.host?m-path=/en/choose-plan.html) will help you pick a plan.

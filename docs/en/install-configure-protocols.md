@@ -21,20 +21,7 @@ For a comparison, see the [protocol overview]. The sections below explain where 
 
 ## XRay VLESS Reality settings
 
-::: warning XRay configuration restrictions
-
-Only change **Server Name (SNI)** and, if necessary, the **port** in the XRay VLESS Reality server settings. Changing any other settings will stop the connection from working.
-
-Keep the default port, **443**, unless it is already in use. The port you choose for XRay must be available for both TCP and UDP. For example, you cannot use port `443` for XRay if AmneziaWG is already using `443/UDP`.
-:::
-
-1. On the **Protocols** tab, select **XRay**.
-2. Open **XRay server settings**.
-3. Under **XRay VLESS settings**, open **Security**.
-4. We recommend using `www.googletagmanager.com` for **Server Name (SNI)**.
-5. Click **Save**, then **Continue**.
-
-![Opening the XRay server settings, changing the SNI, and saving the changes](/img/install-configure-protocols/en_install_configure_protocols1.png)
+XRay configuration is described on a separate page: [XRay: Proper Masking and Fine-Tuning](/en/xray-tuning).
 
 ## OpenVPN settings
 

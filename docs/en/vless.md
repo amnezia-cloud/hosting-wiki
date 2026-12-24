@@ -27,7 +27,7 @@ vless://UUID@YOUR_IP:PORT?type=tcp&security=reality&sni=dl.google.com&fp=chrome&
 
 ## Setup
 
-**Option 1. Via the AmneziaVPN app (easier).** Add your server (see **[VPN Setup](/en/vpn-setup)**) and on the protocols tab click **"Install"** next to **XRay**. The Reality parameters are generated automatically.
+**Option 1. Via the AmneziaVPN app (easier).** Add your server (see **[Quick Start](/en/quick-start)**) and on the protocols tab click **"Install"** next to **XRay**. The Reality parameters are generated automatically.
 
 **Option 2. Via the 3X-UI web panel (more flexible).** Lets you create connections manually and issue separate keys to different users. Step-by-step instructions are in the **[3X-UI Panel](/en/3x-ui)** section.
 

@@ -24,6 +24,13 @@ To ensure maximum connection speed and reliably bypass censorship, our network u
 
 Ideal for daily use, high-definition streaming, online gaming (low latency/ping), and downloading files—provided your ISP does not block UDP connections.
 
+### Read more
+
+*   [AmneziaWG: How It Works and What Each Parameter Means](/en/awg-parameters)
+*   [AmneziaWG: Versions and Fine-Tuning](/en/amneziawg-tuning)
+*   [AmneziaWG: Upgrading from 2.0 to 3.1](/en/awg-3-1-upgrade)
+*   [AmneziaWG parameter generator](/en/awg-generator)
+
 ## ⚡ XRay / VLESS (Reality)
 
 **XRay running VLESS with Reality stealth technology** represents the cutting edge of anti-censorship tools. It operates over TCP and fully camouflages your VPN traffic as a standard visit to a legitimate, unblocked website (such as a major international marketplace or IT platform).
@@ -36,6 +43,11 @@ Ideal for daily use, high-definition streaming, online gaming (low latency/ping)
 ### Best Used For
 
 Highly recommended as the primary protocol in regions with strict internet censorship, or as a reliable backup option if AmneziaWG fails to connect.
+
+### Read more
+
+*   [XRay: Proper Masking and Fine-Tuning](/en/xray-tuning)
+*   [Self-SNI for VLESS + Reality: Your Own Domain Instead of Someone Else's](/en/self-sni)
 
 ## 📊 Protocol Comparison Matrix
 
@@ -59,3 +71,22 @@ No complex command-line actions are required. Configuration is fully automated t
 ::: tip Pro Tip
 We highly recommend deploying both protocols on your server. Use **AmneziaWG** by default to enjoy peak speeds, and switch to **XRay** seamlessly if you encounter any connectivity issues.
 :::
+
+## 🧭 What to read next
+
+**Setup and management**
+
+*   [Install and configure VPN protocols](/en/install-configure-protocols)
+
+**Network and locations**
+
+*   [Cascade: get your VPN working again without changing servers](/en/cascade)
+*   [Virtual Locations: an IP from another country on your physical server](/en/virtual-location)
+*   [Why Does My Server's Geolocation Mismatch?](/en/geolocation)
+
+**Using the VPN**
+
+*   [Why Google Gemini Does Not Work via VPN](/en/gemini)
+*   [YouTube Ads over VPN](/en/youtube-ads)
+
+If something won't connect, start with [step-by-step troubleshooting](/en/vpn-troubleshooting).

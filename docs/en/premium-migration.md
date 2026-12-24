@@ -12,7 +12,7 @@ head:
 If you use **Amnezia Premium** and would like your own server, the remainder of your subscription is not lost — we carry it over to a VPS. Just write to us and we will walk through it together; it usually takes a couple of messages in a ticket.
 
 ::: tip What changes after the move
-Premium is a ready-made VPN on shared infrastructure. Your own VPS is a separate server where you choose the protocol, port, and masking domain, and hand out keys to whomever you like. Setting it up is easier than it sounds — every step is covered in **[Quick Start](/en/commands)** and **[VPN Setup](/en/vpn-setup)**.
+Premium is a ready-made VPN on shared infrastructure. Your own VPS is a separate server where you choose the protocol, port, and masking domain, and hand out keys to whomever you like. Setting it up is easier than it sounds — every step is covered in **[Server management and SSH](/en/server-management)** and **[Quick Start](/en/quick-start)**.
 :::
 
 ## Step 1. Create an account {#account}
@@ -50,8 +50,8 @@ If the subscription is switched off before the transfer, calculating the remaind
 
 ## What to do right after activation {#next-steps}
 
-1.  Connect to the server over SSH — **[Quick Start](/en/commands)** explains it from scratch.
-2.  Set up the VPN in three steps from the app — **[VPN Setup](/en/vpn-setup)**.
+1.  Connect to the server over SSH — **[Server management and SSH](/en/server-management)** explains it from scratch.
+2.  Set up the VPN in three steps from the app — **[Quick Start](/en/quick-start)**.
 3.  A couple of minutes on basic hardening — **[Server Security](/en/security)**.
 
 ## Common questions about the move {#faq}
@@ -61,7 +61,7 @@ Mention it in the ticket and support will suggest the best option for your case.
 :::
 
 ::: details Will my Premium keys and settings carry over?
-No — your own server is a fresh installation, so keys and configurations are generated anew. On the plus side, you can issue as many as you need for any device — see **[Multiple devices](/en/multiple-devices)**.
+No — your own server is a fresh installation, so keys and configurations are generated anew. On the plus side, you can issue as many as you need for any device — see **[Multiple devices](/en/access#devices)**.
 :::
 
 ::: details I have never worked with a server. Will I manage?

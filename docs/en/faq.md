@@ -37,14 +37,14 @@ An index of every walkthrough. Each question has its own article — open the on
 | **[XRay: masking and tuning](/en/xray-tuning)** | A domain in your subnet, verification, fingerprint, BBR |
 | **[Self-SNI for VLESS + Reality](/en/self-sni)** | Your own domain instead of someone else's: DuckDNS, nginx, Let's Encrypt, 3X-UI |
 | **[AmneziaWG: versions and tuning](/en/amneziawg-tuning)** | Versions 1.0 / 1.5 / 2.0, obfuscation parameters, subnet |
-| **[One server for multiple devices](/en/multiple-devices)** | Yes: from 5 people on Start to 120 on Ultra; one key each |
+| **[One server for multiple devices](/en/access#devices)** | Yes: from 5 people on Start to 120 on Ultra; one key each |
 | **[How much traffic the VPN uses](/en/traffic-usage)** | Every gigabyte passes through the server twice |
 
 ## 🖥️ Server and access {#server}
 
 | Question | In short |
 | :--- | :--- |
-| **[How to change the root password](/en/root-password)** | `passwd` over SSH; `Reset Password` only on servers from 20 July 2026 |
+| **[How to change the root password](/en/security#root-password)** | `passwd` over SSH; `Reset Password` only on servers from 20 July 2026 |
 | **[Reinstalling the OS](/en/reinstall)** | Works on servers issued on or after 20 July 2026 |
 | **[The server is in Bad State](/en/broken-state)** | Do not press the buttons again — open a ticket |
 | **[Server geolocation mismatch](/en/geolocation)** | Third-party GeoIP databases lag behind |

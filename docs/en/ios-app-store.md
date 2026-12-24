@@ -122,7 +122,7 @@ Same as in the first option: the old version must be removed before installing, 
 
 The app is ready to work with **Amnezia Premium**, **Amnezia Free**, and a VPN on your own server:
 
-*   set up your own server — **[VPN Setup](/en/vpn-setup)**;
+*   set up your own server — **[Quick Start](/en/quick-start)**;
 *   move a Premium subscription to your VPS — **[Moving from Amnezia Premium](/en/premium-migration)**;
 *   if the app errors out while connecting — **[30x errors](/en/error-30x)** and **[VPN not connecting](/en/vpn-troubleshooting)**.
 

@@ -15,9 +15,41 @@ The settings below are a technical best practice rather than a guarantee: they n
 Changing the port, the masking domain, or the fingerprint invalidates existing configurations. Hand out new ones to your users.
 :::
 
+## How to set up XRay step by step {#path}
+
+The order is: install XRay on port `443`, choose a masking domain, then enter the domain in the XRay settings and switch the fingerprint. If XRay is already installed, start from step 2. The screenshots show the Russian interface of the app; the labels are given in the text.
+
+### Step 1. Install XRay on port 443 {#path-install}
+
+1.  On the main screen tap the server name.
+2.  Tap the **⚙️** icon next to your server.
+3.  On the **Protocols** tab tap the **📥** icon to the right of **XRay**.
+4.  Leave the port at `443` (why: [Port](#port)) and tap **"Install"**.
+
+![Installing XRay: the server name, the gear icon, the download icon next to XRay, port 443 and the Install button](/img/vpn-setup/en_vpn_setup_5.png)
+
+### Step 2. Choose a masking domain {#path-domain}
+
+On your own computer, find a site in your server's subnet and verify it: see [Masking domain](#domain) and [Verifying the chosen domain](#verify). A site of your own works too: [Self-SNI](/en/self-sni). This is done on your computer, not in the app.
+
+### Step 3. Enter the domain and switch the fingerprint {#path-security}
+
+1.  On the **Protocols** tab tap **XRay**, then **"XRay server settings"** (**1**).
+2.  On the "XRay VLESS settings" screen tap **"Security"** (**2**): **Reality** must be selected there.
+3.  In the **"Server Name (SNI)"** field enter the domain from step 2.
+4.  In the **"Fingerprint"** field choose **`firefox`** instead of `chrome` (**3**). Why: [Switching the fingerprint](#fingerprint).
+5.  Tap **"Save"** (**4**). The app warns that previously issued connections will stop working: tap **"Continue"** and hand out new configs to your users.
+
+<div class="fp-row">
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-1.webp" alt="The “XRay settings” screen: the “XRay server settings” item is outlined and marked with the number 1" width="375" height="679" loading="lazy"><figcaption><b>1.</b> Open “XRay server settings”.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-2.webp" alt="The “XRay VLESS settings” screen: the “Security” item is outlined and marked with the number 2" width="380" height="680" loading="lazy"><figcaption><b>2.</b> Open “Security”.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3a.webp" alt="The Security screen: the Fingerprint field shows chrome by default, outlined and marked with the number 3" width="379" height="678" loading="lazy"><figcaption><b>3.</b> <code>chrome</code> is set by default. The “Server Name (SNI)” field is below it.</figcaption></figure>
+<figure class="fp-shot"><img src="/img/xray-tuning/fp-3b.webp" alt="The Security screen: firefox is selected in the Fingerprint field and the Save button is outlined and marked with the number 4" width="378" height="680" loading="lazy"><figcaption><b>3–4.</b> Enter the domain in “Server Name (SNI)”, choose <code>firefox</code>, tap “Save”.</figcaption></figure>
+</div>
+
 ## Port: always 443 {#port}
 
-Keep `443` — the standard port for encrypted web traffic. We disguise the VPN as an ordinary website, and a website on a non-standard port looks odd by itself and breaks the disguise.
+Keep `443` — the standard port for encrypted web traffic. We disguise the VPN as an ordinary website, and a website on a non-standard port looks odd by itself and breaks the disguise. The port you choose for XRay must be free for both TCP and UDP: for example, if AmneziaWG already uses `443/UDP`, you cannot put XRay on port `443`.
 
 ## Masking domain: look for a neighbour in your subnet {#domain}
 
@@ -70,7 +102,7 @@ chmod +x RealiTLScanner-linux-64
 }'
 ```
 
-The output lists working sites from the same subnet as your server. Any of them can go into the “masking site” field in AmneziaVPN, with the port left at `443`.
+The output lists working sites from the same subnet as your server. Any of them can go into the “Server Name (SNI)” field in AmneziaVPN ([step 3](#path-security)), with the port left at `443`.
 
 ## Verifying the chosen domain {#verify}
 
@@ -149,19 +181,7 @@ AmneziaVPN sets `chrome` by default, and some networks block it, so you need `fi
 
 ### In the app {#fp-app}
 
-The screenshots show the Russian interface of the app; the labels are given in the text.
-
-1.  Open the **XRay** protocol settings on your server and tap **"XRay server settings"** (**1**).
-2.  Tap **"Security"** (**2**): **Reality** must be selected there.
-3.  In the **"Fingerprint"** field choose **`firefox`** instead of `chrome` (**3**).
-4.  Tap **"Save"** (**4**).
-
-<div class="fp-row">
-<figure class="fp-shot"><img src="/img/xray-tuning/fp-1.webp" alt="The “XRay settings” screen: the “XRay server settings” item is outlined and marked with the number 1" width="375" height="679" loading="lazy"><figcaption><b>1.</b> Open “XRay server settings”.</figcaption></figure>
-<figure class="fp-shot"><img src="/img/xray-tuning/fp-2.webp" alt="The “XRay VLESS settings” screen: the “Security” item is outlined and marked with the number 2" width="380" height="680" loading="lazy"><figcaption><b>2.</b> Open “Security”.</figcaption></figure>
-<figure class="fp-shot"><img src="/img/xray-tuning/fp-3a.webp" alt="The Security screen: the Fingerprint field shows chrome by default, outlined and marked with the number 3" width="379" height="678" loading="lazy"><figcaption><b>3.</b> <code>chrome</code> is set by default.</figcaption></figure>
-<figure class="fp-shot"><img src="/img/xray-tuning/fp-3b.webp" alt="The Security screen: firefox is selected in the Fingerprint field and the Save button is outlined and marked with the number 4" width="378" height="680" loading="lazy"><figcaption><b>3–4.</b> Choose <code>firefox</code> and tap “Save”.</figcaption></figure>
-</div>
+The fingerprint is changed on the same Security screen where you enter the masking domain. Steps and screenshots: [How to set up XRay step by step, step 3](#path-security).
 
 :::: details Alternative ways to change the fingerprint
 If the server is not yours, or you need to fix an access that was already issued, change the word `chrome` right inside the key. The edit is always the same — the word `chrome` becomes `firefox` — but where you find it differs.
