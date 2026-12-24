@@ -41,10 +41,6 @@ A Linux server and a phone or computer. You can rent a server from any suitable 
 
 <div class="qs-check"><div class="qs-bt"><span class="qs-mk">i</span>What to copy and when</div><ol class="qs-nbl"><li><span class="qs-nb">1</span><span><b>IP address</b>: click the copy icon ⧉ next to the value and paste it into the “Server IP address [:port]” field in the app (step 3).</span></li><li><span class="qs-nb">2</span><span><b>Username</b>: usually <code>root</code>. You can copy it with the ⧉ icon next to it.</span></li><li><span class="qs-nb">3</span><span><b>Password</b>: the ⧉ icon copies the password, the eye icon shows it on screen.</span></li></ol><p>Copy and paste <b>one value at a time</b>: copy it, switch to the app, paste it into the field with the same number.</p></div>
 
-::: warning Do not share these details with anyone
-Support will never ask for your password.
-:::
-
 <div class="qs-check" data-cp="c1"><div class="qs-bt"><span class="qs-mk">✓</span>What you should see</div><p>You have three values at hand: the IP address, the username and the password.</p><button class="qs-done-btn" type="button" data-done="c1">Mark: this is what I see</button></div>
 
 ## Step 2. Install the AmneziaVPN app {#s2}

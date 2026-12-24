@@ -41,10 +41,6 @@ onUnmounted(() => off && off())
 
 <div class="qs-check"><div class="qs-bt"><span class="qs-mk">i</span>Что копировать и когда</div><ol class="qs-nbl"><li><span class="qs-nb">1</span><span><b>IP address</b>: нажмите значок копирования ⧉ справа от значения и вставьте его в приложении в поле «IP-адрес[:порт] сервера» (шаг 3).</span></li><li><span class="qs-nb">2</span><span><b>Username</b>: обычно <code>root</code>. Его можно скопировать значком ⧉ рядом.</span></li><li><span class="qs-nb">3</span><span><b>Password</b>: значок ⧉ копирует пароль, значок глаза показывает его на экране.</span></li></ol><p>Копируйте и вставляйте <b>по одному значению</b>: скопировали, переключились в приложение, вставили в поле с тем же номером.</p></div>
 
-::: warning Никому не передавайте эти данные
-Поддержка никогда не попросит ваш пароль.
-:::
-
 <div class="qs-check" data-cp="c1"><div class="qs-bt"><span class="qs-mk">✓</span>Что вы должны увидеть</div><p>Три значения у вас под рукой: IP-адрес, имя пользователя и пароль.</p><button class="qs-done-btn" type="button" data-done="c1">Отметить: у меня так</button></div>
 
 ## Шаг 2. Установите приложение AmneziaVPN {#s2}
