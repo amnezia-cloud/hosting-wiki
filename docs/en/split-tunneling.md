@@ -231,7 +231,7 @@ With the VPN on, open two sites:
 | Site | What it should show |
 | --- | --- |
 | [yandex.ru/internet](https://yandex.ru/internet) (a Russian-language page: look for the line with your IP address) | your **home** IP — Russian traffic goes direct |
-| [ifconfig.me](https://ifconfig.me) | the IP of **your server** — all other traffic goes through the VPN |
+| [Amnezia CheckUp](https://amnezia.org/checkup) | the IP of **your server** — all other traffic goes through the VPN |
 
 If both show the same address, check the mode ("bypass the VPN") and whether the switch is turned on.
 
