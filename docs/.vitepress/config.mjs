@@ -91,7 +91,7 @@ function amzSections(md) {
   })
 }
 
-export default defineConfig({
+const config = defineConfig({
   title: 'Amnezia Cloud Hosting Wiki',
   description: 'VPS-серверы для собственного VPN без сложной настройки. Руководства по подключению, настройке VPN и управлению сервером.',
   base: '/', // кастомный домен wiki.amnezia.host — сайт в корне, не в /hosting-wiki/
@@ -954,3 +954,162 @@ export default defineConfig({
     }
   }
 })
+
+// ─── Разделы верхнего меню ─────────────────────────────────────────────────
+// Исходный sidebar (массив блоков) остаётся «мастер-списком»: из него берутся
+// пункты с вложенными якорями. Состав разделов задан ниже явно. Одна страница =
+// один раздел, у каждого раздела своё боковое меню. Верхнее меню подсвечивается
+// только на страницах «своих» разделов: «Начало работы», «VPN и защита», «Помощь».
+// «Сервер», «Справочная информация» и «Оплата и тарифы» открываются с главной
+// и ничего в верхнем меню не подсвечивают.
+const SECTION_DEFS = {
+  start: { nav: 'start', groups: [['start', ['quick-start', 'split-tunneling', 'access']], ['special', ['vpn-setup']]] },
+  vpn: { nav: 'vpn', groups: [['protocols', ['protocols', 'install-configure-protocols', 'awg-parameters', 'amneziawg-tuning', 'awg-generator', 'xray-tuning', 'self-sni', 'cascade']]] },
+  server: { nav: null, groups: [
+    ['manage', ['server-management', 'security', 'update-server', 'reinstall', 'geolocation', 'virtual-location']],
+    ['services', ['socks5-proxy-server', 'change-dns', 'sftp', 'create-tor-website']]
+  ] },
+  help: { nav: 'help', groups: [
+    ['broken', ['vpn-troubleshooting', 'connection-error', 'no-internet', 'ping', 'awg-to-xray', 'mobile-restrictions', 'ios-app-store', 'error-20x', 'error-30x', 'broken-state']],
+    ['faq', ['faq', 'support']]
+  ] },
+  ref: { nav: null, groups: [['ref', ['awg-3-1-upgrade', 'premium-migration', 'gemini', 'youtube-ads', 'traffic-usage']]] },
+  billing: { nav: null, groups: [['billing', ['choose-plan', 'payment', 'change-plan', 'billing-period', 'refund']]] }
+}
+
+const LABELS = {
+  ru: {
+    groups: { start: 'Я только начинаю', special: 'Особые случаи', protocols: 'Протоколы', manage: 'Управление сервером', services: 'Сервисы на сервере', broken: 'Что-то не работает', faq: 'Справка', ref: 'Справочная информация', billing: 'Оплата и тарифы' },
+    tiles: { server: 'Сервер', ref: 'Справочная информация', billing: 'Оплата и тарифы' },
+    vpnColumn: { text: 'VPN и защита', lead: 'Протоколы, каскад и сценарии использования — для тех, кто уже подключился' },
+    startLead: 'Быстрый старт из шести шагов, раздельное туннелирование и доступ для близких',
+    tags: { 'split-tunneling': 'обязательно', access: 'по желанию', 'vpn-setup': 'по ситуации' },
+    titles: {
+      'quick-start': '🚀 Быстрый старт: VPN за 5 минут',
+      'vpn-setup': '🛠️ Установка VPN: особые случаи',
+      protocols: '🔌 Протоколы: AmneziaWG и XRay',
+      'xray-tuning': '⚡ XRay: маскировка и настройка',
+      geolocation: '📍 Геолокация сервера',
+      'server-management': '🖥️ Управление сервером и SSH',
+      security: '🔒 Безопасность сервера и пароль root'
+    },
+    extra: {
+      access: { text: '👥 Доступ и устройства', items: [['Как выдать и отозвать доступ', 'share'], ['Несколько устройств', 'devices'], ['Свой ключ на каждое устройство', 'separate-keys'], ['Сколько устройств выдержит сервер', 'limits']] },
+      'vpn-setup': { items: [['Требования к серверу другого провайдера', 'requirements'], ['Порт AmneziaWG', 'port']] },
+      security: { items: [['Смена пароля root', 'root-password']] },
+      'xray-tuning': { first: [['Как настроить по шагам', 'path']] }
+    },
+    nav: { start: 'quick-start', vpn: 'protocols', help: 'vpn-troubleshooting' }
+  },
+  en: {
+    groups: { start: 'Just getting started', special: 'Special cases', protocols: 'Protocols', manage: 'Server management', services: 'Server services', broken: 'Something is not working', faq: 'Help', ref: 'Reference information', billing: 'Billing and plans' },
+    tiles: { server: 'Server', ref: 'Reference information', billing: 'Billing and plans' },
+    vpnColumn: { text: 'VPN and protection', lead: 'Protocols, Cascade and usage scenarios — for those who are already connected' },
+    startLead: 'A six-step quick start, split tunneling and access for family',
+    tags: { 'split-tunneling': 'required', access: 'optional', 'vpn-setup': 'if needed' },
+    titles: {
+      'quick-start': '🚀 Quick Start: VPN in 5 minutes',
+      'vpn-setup': '🛠️ Set up a VPN: special cases',
+      protocols: '🔌 Protocols: AmneziaWG and XRay',
+      'server-management': '🖥️ Server management and SSH',
+      security: '🔒 Server security and root password'
+    },
+    extra: {
+      access: { text: '👥 Access and devices', items: [['Share and revoke access', 'share'], ['Multiple devices', 'devices'], ['A separate key for each device', 'separate-keys'], ['How many devices a server handles', 'limits']] },
+      'vpn-setup': { items: [['Requirements for another provider', 'requirements'], ['AmneziaWG port', 'port']] },
+      security: { items: [['Change the root password', 'root-password']] },
+      'xray-tuning': { first: [['Step-by-step setup', 'path']] }
+    },
+    nav: { start: 'quick-start', vpn: 'protocols', help: 'vpn-troubleshooting' }
+  }
+}
+
+function applySections(themeConfig, lang) {
+  const L = LABELS[lang]
+  const pre = lang === 'en' ? '/en' : ''
+  const master = themeConfig.sidebar
+  if (!Array.isArray(master)) return
+
+  // Индекс мастер-списка: slug → пункт меню (с якорями внутри).
+  const index = {}
+  const slugOf = (link) => link.split('#')[0].replace(/^\/en\//, '/').slice(1)
+  const walkIndex = (items) => {
+    for (const i of items || []) {
+      if (i.link && !i.link.includes('#')) index[slugOf(i.link)] = i
+      walkIndex(i.items)
+    }
+  }
+  master.forEach((g) => walkIndex(g.items))
+
+  const sub = (slug, [text, id]) => ({ text, link: `${pre}/${slug}#${id}` })
+  const item = (slug) => {
+    const ex = L.extra[slug] || {}
+    const base = index[slug]
+    const title = L.titles[slug] || (ex.text) || (base && base.text) || slug
+    let children = base && base.items ? base.items.slice() : []
+    if (ex.first) children = [...ex.first.map((x) => sub(slug, x)), ...children]
+    if (ex.items) children = ex.items.map((x) => sub(slug, x)).concat(slug === 'security' ? [] : [])
+    if (slug === 'security') children = [...(base && base.items ? base.items : []), ...ex.items.map((x) => sub(slug, x))]
+    const out = { text: title, link: `${pre}/${slug}`, ...(L.tags[slug] ? { tag: L.tags[slug] } : {}) }
+    if (children.length) { out.collapsed = true; out.items = children }
+    return out
+  }
+
+  const sections = {}
+  for (const [id, def] of Object.entries(SECTION_DEFS)) {
+    sections[id] = { nav: def.nav, groups: def.groups.map(([key, slugs]) => ({ key, text: L.groups[key], items: slugs.map(item) })) }
+  }
+
+  // Проверка: каждая страница из мастер-списка попала в какой-нибудь раздел.
+  const placed = new Set()
+  Object.values(sections).forEach((s) => s.groups.forEach((g) => g.items.forEach((i) => placed.add(slugOf(i.link)))))
+  const lost = Object.keys(index).filter((s) => !placed.has(s) && !['commands', 'root-password', 'share-connection', 'multiple-devices'].includes(s))
+  if (lost.length) console.warn('[sections] страницы вне разделов:', lost.join(', '))
+
+  // Боковое меню: путь страницы → меню её раздела.
+  const out = {}
+  const bases = (items, acc = []) => {
+    for (const i of items || []) {
+      if (i.link) acc.push(i.link.split('#')[0])
+      bases(i.items, acc)
+    }
+    return acc
+  }
+  for (const s of Object.values(sections)) {
+    const menu = s.groups.map((g) => ({ text: g.text, collapsed: false, items: g.items.map((i) => ({ ...i })) }))
+    for (const link of bases(s.groups.flatMap((g) => g.items))) if (!(link in out)) out[link] = menu
+  }
+
+  // Верхнее меню подсвечивается только страницами своего раздела.
+  const re = (s) => '^/(en/)?(' + bases(s.groups.flatMap((g) => g.items)).map((l) => l.replace(/^\/(en\/)?/, '')).join('|') + ')(/|$)'
+  const nav = themeConfig.nav
+  nav[1] = { ...nav[1], link: `${pre}/${L.nav.start}`, activeMatch: re(sections.start) }
+  nav[2] = { ...nav[2], link: `${pre}/${L.nav.vpn}`, activeMatch: re(sections.vpn) }
+  nav[3] = { ...nav[3], link: `${pre}/${L.nav.help}`, activeMatch: re(sections.help) }
+
+  // Главная: колонки и плитки.
+  const g = (id, key) => sections[id].groups.find((x) => x.key === key)
+  const pick = (id, key, slugs) => slugs.map((s) => g(id, key).items.find((i) => slugOf(i.link) === s))
+  const flat = (a) => a.map(({ items, collapsed, ...rest }) => rest)
+  const important = master.find((x) => x.home === 'important')
+  const fail = master.find((x) => x.home === 'column' && x.text === master[2].text)
+  const home = [
+    important,
+    { text: L.groups.start, home: 'column', homeIcon: '🚀', homeLead: L.startLead, items: flat(g('start', 'start').items), homeSub: { text: L.groups.special, items: flat(g('start', 'special').items) } },
+    { ...fail, items: flat(g('help', 'broken').items) },
+    { text: L.vpnColumn.text, home: 'column', homeIcon: '🛡️', homeLead: L.vpnColumn.lead, items: flat(g('vpn', 'protocols').items) },
+    { text: L.tiles.server, items: flat(pick('server', 'manage', ['update-server', 'security', 'reinstall', 'geolocation', 'virtual-location'])) },
+    { text: L.tiles.ref, items: flat(g('ref', 'ref').items) },
+    { text: L.tiles.billing, items: flat(g('billing', 'billing').items) }
+  ]
+  themeConfig.homeGroups = home
+
+  // Хлебные крошки: группа раздела → страница.
+  themeConfig.crumbGroups = Object.values(sections).flatMap((s) => s.groups.map((x) => ({ text: x.text, items: x.items })))
+  themeConfig.sidebar = out
+}
+
+applySections(config.locales.root.themeConfig, 'ru')
+applySections(config.locales.en.themeConfig, 'en')
+
+export default config
