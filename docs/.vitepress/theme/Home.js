@@ -50,6 +50,7 @@ const STRINGS = {
       { text: 'хостинг', link: MIRROR + 'host' }
     ],
     search: 'Поиск по базе знаний…',
+    tagRequired: 'обязательно',
     more: (n) => `Ещё ${n}`,
     less: 'Свернуть',
     helpTitle: 'Обращайтесь в чат за помощью',
@@ -77,6 +78,7 @@ const STRINGS = {
       { text: 'hosting', link: MIRROR + 'host' }
     ],
     search: 'Search the knowledge base…',
+    tagRequired: 'required',
     more: (n) => `${n} more`,
     less: 'Show less',
     helpTitle: 'Ask for help in the chat',
@@ -119,7 +121,7 @@ export default {
 
     return () => {
       const t = lang.value && lang.value.startsWith('en') ? STRINGS.en : STRINGS.ru
-      const groups = theme.value.sidebar || []
+      const groups = theme.value.homeGroups || theme.value.sidebar || []
 
       const important = groups.find((g) => g.home === 'important')
       const columns = groups.filter((g) => g.home === 'column')
@@ -139,7 +141,11 @@ export default {
 
       const link = (item) =>
         h('li', null, [
-          h('a', { href: withBase(item.link) }, [item.text, badge(marks[item.link], 'amz-home__mark')])
+          h('a', { href: withBase(item.link) }, [
+            item.text,
+            badge(marks[item.link], 'amz-home__mark'),
+            item.tag ? h('span', { class: ['amz-home__tag', item.tag === t.tagRequired ? 'is-required' : null] }, item.tag) : null
+          ])
         ])
 
       // Ссылки с кнопкой «Ещё N»: если ссылок больше limit, видно limit - 1.
@@ -177,7 +183,9 @@ export default {
       const column = (group) =>
         h('section', { class: ['amz-home__col', group.homeAccent ? 'is-accent' : null] }, [
           ...columnHead(group),
-          ...list('col:' + group.text, links(group), COLUMN_LINES, 'amz-home__col-list')
+          ...list('col:' + group.text, links(group), COLUMN_LINES, 'amz-home__col-list'),
+          group.homeSub ? h('div', { class: 'amz-home__sub' }, group.homeSub.text) : null,
+          group.homeSub ? h('ul', { class: 'amz-home__col-list' }, links(group.homeSub).map(link)) : null
         ])
 
       const importantColumn = (group) =>
