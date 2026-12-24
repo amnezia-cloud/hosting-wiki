@@ -2496,3 +2496,30 @@ html.amz-host-open--wide .VPNavBarTitle .title {
   .vp-doc .amz-route { flex-direction: column; }
   .vp-doc .amz-route__a { transform: rotate(90deg); align-self: flex-start; margin-left: 20px; }
 }
+/* Главная: подзаголовок «Особые случаи» в колонке и метки «обязательно / по желанию» */
+.amz-home__sub {
+  margin: 16px 0 2px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--vp-c-divider);
+  font: 700 10.5px ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+.amz-home__tag {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font: 700 10px/1.5 ui-monospace, monospace;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+  white-space: nowrap;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+.amz-home__tag.is-required {
+  background: rgba(255, 181, 71, 0.18);
+  color: #ffb547;
+}
