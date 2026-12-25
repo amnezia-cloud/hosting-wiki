@@ -64,7 +64,7 @@ Below is how many people each plan handles comfortably and what that depends on.
 <PlanCta />
 
 ::: info This is a recommendation, not a limit
-We do not count users or block anything. The numbers are the point up to which the server runs without speed drops or lag. One person means 2–3 devices, not all connected at the same time.
+We do not count users or block anything. The numbers are the point up to which the server runs without speed drops or lag. We count it this way: 1 person = 1 device.
 :::
 
 <PlanGuide />

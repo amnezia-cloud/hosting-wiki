@@ -94,6 +94,6 @@ In the 3X-UI panel a single inbound is enough — it can hold as many clients as
 
 ### How many devices the server handles {#limits}
 
-It depends on the plan: Start comfortably handles up to 5 people, Basic up to 8, Advanced up to 15, Pro up to 25, Pro Plus up to 30, Power up to 50, Max up to 80, Ultra up to 120. One person means 2–3 devices, not all connected at the same time. This is a recommendation, not a limit: we do not count users or block anything.
+It depends on the plan: Start comfortably handles up to 5 people, Basic up to 8, Advanced up to 15, Pro up to 25, Pro Plus up to 30, Power up to 50, Max up to 80, Ultra up to 120. We count it this way: 1 person = 1 device. This is a recommendation, not a limit: we do not count users or block anything.
 
 The exact number depends on the load: high-definition video and torrents consume the channel far faster than messaging and browsing. The protocol does not matter — the number is the same on AmneziaWG and XRay. Find a plan for your number of people on **[Which plan to choose](/en/choose-plan)**, and change your current one in a couple of minutes, keeping your data and IP: **[Changing the plan](/en/change-plan)**.

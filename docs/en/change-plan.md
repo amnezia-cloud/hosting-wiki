@@ -26,7 +26,7 @@ Not sure which plan you need? Compare them and find the right one in two steps o
 | **Max** | 8 vCPU, 16 GB RAM, 160 GB SSD | 1 Gbps | up to 80 people | from $37.95/mo |
 | **Ultra** | 16 vCPU, 32 GB RAM, 200 GB SSD | 1 Gbps | up to 120 people | from $58.85/mo |
 
-The number of people is a recommendation, not a limit: one person means 2–3 devices, not all connected at the same time. Current prices are always listed on **[amnezia.host](https://amnezia.host)**.
+The number of people is a recommendation, not a limit: we count it this way: 1 person = 1 device. Current prices are always listed on **[amnezia.host](https://amnezia.host)**.
 
 ## When to move up {#signs}
 
