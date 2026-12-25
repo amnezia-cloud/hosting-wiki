@@ -1,5 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, nextTick } from 'vue'
+import { useData } from 'vitepress'
 import PgTabs from './PgTabs.vue'
 import './plan-guide.css'
 import { activeTab, TAB_KEYS, scrollToTabs } from './plans.js'
@@ -7,6 +8,27 @@ import { useGuide } from './i18n.js'
 
 // Данные и тексты на языке страницы (plans.js — русский, plans.en.js — английский)
 const G = useGuide()
+const { lang } = useData()
+const isEn = computed(() => String(lang.value).startsWith('en'))
+
+// Кнопка заказа под результатом калькулятора.
+// ORDER — прямые ссылки на заказ тарифа в личном кабинете (по одной на тариф, названия как в plans.js).
+// Пример: 'Start': 'https://my.amnezia.host/cart.php?a=add&pid=НОМЕР&language=russian'
+// Пока для тарифа ссылки нет, кнопка ведёт в раздел «Тарифы» на сайте хостинга.
+const ORDER = {
+  // 'Start': '',
+  // 'Basic': '',
+  // 'Advanced': '',
+  // 'Pro': '',
+  // 'Pro Plus': '',
+  // 'Power': '',
+  // 'Max': '',
+  // 'Ultra': ''
+}
+const TARIFFS = {
+  ru: 'https://storage.googleapis.com/amnezia/host?m-path=/ru#tariffs',
+  en: 'https://storage.googleapis.com/amnezia/host?m-path=/en#tariffs'
+}
 const TOP = computed(() => ['scenarios', 'plans', 'protocols', 'compare'].map(key => ({ key, label: G.value.T.tabs[key] })))
 
 // Открыть нужную вкладку по ссылке: /choose-plan#calc, #compare и т. д.
@@ -75,6 +97,12 @@ const result = computed(() => {
   }
   return { p, pct, over, text }
 })
+const orderUrl = computed(() => ORDER[result.value.p.n] || TARIFFS[isEn.value ? 'en' : 'ru'])
+const orderLabel = computed(() => {
+  const n = result.value.p.n
+  if (ORDER[n]) return isEn.value ? `Order ${n} →` : `Оформить ${n} →`
+  return isEn.value ? 'To plans →' : 'К тарифам →'
+})
 </script>
 
 <template>
@@ -86,9 +114,6 @@ const result = computed(() => {
         :class="{ on: activeTab === t.key }" :aria-pressed="activeTab === t.key"
         @click="go(t.key)"
       >{{ t.label }}</button>
-      <span class="pg-sep" aria-hidden="true"></span>
-      <button type="button" class="pg-calc-tab" :class="{ on: activeTab === 'calc' }"
-        :aria-pressed="activeTab === 'calc'" @click="go('calc')">{{ G.T.tabs.calc }}</button>
     </nav>
 
     <!-- Сценарии -->
@@ -238,8 +263,14 @@ const result = computed(() => {
           </div>
         </div>
         <div class="pg-result" aria-live="polite">
-          <div class="pg-kicker">{{ G.T.youNeed }}</div>
-          <div class="pg-rname">{{ result.p.n }}<small>{{ result.p.cpu }} vCPU, {{ result.p.ram }} {{ G.T.gb }} RAM, {{ result.p.net }}, {{ G.T.from }} {{ result.p.price }}{{ G.T.mo }}</small></div>
+          <div class="pg-rtop">
+            <div>
+              <div class="pg-kicker">{{ G.T.youNeed }}</div>
+              <div class="pg-rname">{{ result.p.n }}<small>{{ result.p.cpu }} vCPU, {{ result.p.ram }} {{ G.T.gb }} RAM, {{ result.p.net }}, {{ G.T.from }} {{ result.p.price }}{{ G.T.mo }}</small></div>
+            </div>
+            <a class="pg-order" :href="orderUrl" target="_blank" rel="noreferrer"
+              data-umami-event="calc-order" :data-umami-event-plan="result.p.n">{{ orderLabel }}</a>
+          </div>
           <div class="pg-meter" :class="{ hot: result.pct > 80 }"><i :style="{ width: result.pct + '%' }" /></div>
           <p class="pg-small pg-muted">{{ result.over ? G.T.overUltra : G.T.loadPct(result.pct) }}</p>
           <p>{{ result.text }}</p>
@@ -249,3 +280,10 @@ const result = computed(() => {
     </section>
   </div>
 </template>
+
+<style>
+.pg-rtop{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px 16px}
+.vp-doc a.pg-order{flex:none;display:inline-block;padding:10px 20px;border-radius:10px;font-size:15px;font-weight:700;line-height:1.3;text-decoration:none;white-space:nowrap;background:var(--vp-button-brand-bg);color:var(--vp-button-brand-text);border:1px solid var(--vp-button-brand-border);transition:background .15s}
+.vp-doc a.pg-order:hover{background:var(--vp-button-brand-hover-bg);color:var(--vp-button-brand-text)}
+@media (max-width:560px){.vp-doc a.pg-order{width:100%;text-align:center}}
+</style>
