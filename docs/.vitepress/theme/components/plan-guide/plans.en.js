@@ -109,7 +109,7 @@ export const T = {
     ['heavy', '4K and torrents', 'lots of traffic']
   ],
   useNames: { light: 'mostly chat and websites', mid: 'HD video', heavy: '4K and torrents' },
-  youNeed: 'Your plan',
+  youNeed: 'We recommend',
   overUltra: 'Load is above the recommended level even for Ultra',
   loadPct: pct => `Estimated load: ${pct}% of the comfortable limit`,
   overText: u => `For ${u} people it is better to split users across two servers — more reliable and faster. Write to support and we will help pick a configuration.`,
