@@ -30,6 +30,23 @@ sudo apt install unattended-upgrades -y
 sudo dpkg-reconfigure --priority=low unattended-upgrades
 ```
 
+Проверьте, что таймеры автообновлений не заблокированы:
+
+```bash
+systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer
+```
+
+Для обоих должно быть `enabled`. Если вы видите `masked` — на некоторых образах VPS таймеры заблокированы, и обновления сами не запустятся. Включите их:
+
+```bash
+sudo systemctl unmask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service
+sudo systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
+```
+
+::: tip Первый запуск может занять время
+Сразу после включения система один раз сама скачивает накопившиеся обновления — это может занять несколько минут. Ничего не прерывайте. Пока это идёт, в `systemctl list-timers 'apt-daily*'` колонка `NEXT` пустая; когда закончится, там появится время следующего запуска.
+:::
+
 ## 2. Отдельный пользователь с правами sudo {#user}
 
 Постоянно работать под `root` небезопасно. Создадим обычного пользователя с правами администратора — вместо `alex` подставьте своё имя латиницей:

@@ -30,6 +30,23 @@ sudo apt install unattended-upgrades -y
 sudo dpkg-reconfigure --priority=low unattended-upgrades
 ```
 
+Check that the automatic-update timers are not blocked:
+
+```bash
+systemctl is-enabled apt-daily.timer apt-daily-upgrade.timer
+```
+
+Both should say `enabled`. If you see `masked`, the timers are blocked on some VPS images and updates will not run on their own. Turn them on:
+
+```bash
+sudo systemctl unmask apt-daily.timer apt-daily-upgrade.timer apt-daily.service apt-daily-upgrade.service
+sudo systemctl enable --now apt-daily.timer apt-daily-upgrade.timer
+```
+
+::: tip The first run can take a while
+Right after you turn them on, the system downloads the accumulated updates once by itself — this can take a few minutes. Do not interrupt it. While it runs, the `NEXT` column in `systemctl list-timers 'apt-daily*'` stays empty; when it finishes, the time of the next run appears there.
+:::
+
 ## 2. A separate user with sudo rights {#user}
 
 Working as `root` all the time is risky. Create a regular user with admin rights — replace `alex` with a name of your own (Latin letters only):
