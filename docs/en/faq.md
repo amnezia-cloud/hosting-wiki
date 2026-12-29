@@ -49,6 +49,7 @@ An index of every walkthrough. Each question has its own article — open the on
 | **[The server is in Bad State](/en/broken-state)** | Do not press the buttons again — open a ticket |
 | **[Server geolocation mismatch](/en/geolocation)** | Third-party GeoIP databases lag behind |
 | **[How to protect the server from hacking](/en/security)** | UFW, changing the SSH port, fail2ban |
+| **[Claude Code and your own VPN on one VPS: step-by-step setup](/en/claude-code)** | Advanced or higher, Pro Plus is comfortable; step-by-step setup |
 
 ## 💳 Billing and plans {#billing}
 
