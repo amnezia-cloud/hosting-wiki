@@ -77,7 +77,7 @@ The [official requirements](https://code.claude.com/docs/en/setup) are 4 GB of R
 <p class="cc-per">Per month, paid yearly</p>
 
 <div class="cc-tl">
-<div class="h no">Not suitable for an AI agent</div>
+<div class="h no">Not enough memory for Claude Code</div>
 <div class="r off"><div class="n">Start</div><div class="c">1 vCPU · 1 GB · 20 GB</div><div class="w">Not enough memory, VPN only</div><div class="pr">from $4.70</div></div>
 <div class="r off"><div class="n">Basic</div><div class="c">1 vCPU · 2 GB · 20 GB</div><div class="w">Not enough memory, VPN only</div><div class="pr">from $5.50</div></div>
 <div class="h ok">Will do</div>
@@ -127,7 +127,7 @@ You do not need a new server. Upgrade your plan and add Claude Code. Changing th
 
 1. **A VPS** with Ubuntu (our hosting installs 24.04 by default) and at least 4 GB of memory. The [Advanced plan or higher](#hero) works well.
 2. **Server details** from the email or your account: IP address, username (usually `root`) and password. The **[Quick Start](/en/quick-start#s1)** shows where to find them.
-3. **An active paid subscription** (for Claude Code): Claude Pro, Max, Ultra, Team or Enterprise. Claude Code does not work on the free plan. For another AI agent you need access to it: its subscription or an API key.
+3. **Paid access to Claude** (for Claude Code): a Pro, Max, Ultra, Team or Enterprise subscription, or a pay-as-you-go Claude Console account. Claude Code does not work on the free plan. For another AI agent you need access to it: its subscription or an API key.
 4. **A computer with a terminal and a browser.** You need the browser once, to sign in.
 
 ## Step 1. Connect and prepare the server {#ssh}
@@ -300,6 +300,13 @@ Your sign-in data is stored in `~/.claude/.credentials.json`. Do not send the fi
 
 ## Step 4. Start your first project {#first-project}
 
+**Set up git once** so that changes can be saved. Without a name and email, git on a new server answers `Author identity unknown`. Replace the example with your own details:
+
+```bash
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+```
+
 Claude Code works with the folder it was started from, so create a separate folder for the project instead of running it in your home directory:
 
 ```bash
@@ -339,6 +346,16 @@ Write a bash script that shows free disk space and memory usage. Run it and show
 ```
 :::
 
+::: details Example: what else you can ask Claude to do
+* Write a Telegram bot, a script or a small website and run it.
+* Find and fix a bug in the code.
+* Go through logs and explain what broke. Copy the file you need into the project folder.
+* Write tests and documentation.
+* Prepare or translate texts in files.
+
+These are only examples. You can ask for anything of your own: just describe in plain words what you need.
+:::
+
 <div class="cc-demo"><div class="cc-dbar"><i></i><i></i><i></i><span>terminal · step 4</span><button type="button" class="cc-drp" aria-label="Replay">↻ replay</button></div>
 <pre><span class="p">dev@vps:~$ </span><span class="v">mkdir -p ~/projects/hello &amp;&amp; cd ~/projects/hello
 git init
@@ -357,10 +374,8 @@ claude</span>
 
 Claude Code usually starts in **Auto** mode: it does not ask about every step. The check can be wrong, so keep an eye on what it does. To approve each action yourself, run `claude --permission-mode manual`.
 
-**Exit Claude Code before step 5:** type `/exit` in the input field and press Enter. The next commands go into the normal server prompt (`$`), not into Claude.
-
 ::: details Permission modes and useful commands
-`claude` usually starts in **Auto** mode. Choose the mode at launch or switch it with `Shift + Tab`.
+Choose the mode at launch or switch it with `Shift + Tab`.
 
 | Mode | How it works | When to choose it |
 | :--- | :--- | :--- |
@@ -379,24 +394,9 @@ Claude Code usually starts in **Auto** mode: it does not ask about every step. T
 | Continue the last conversation | `claude --continue` |
 :::
 
-**Set up git once** so that changes can be saved. Without a name and email, git on a new server answers `Author identity unknown`. Replace the example with your own details:
-
-```bash
-git config --global user.name "Your Name"
-git config --global user.email "you@example.com"
-```
-
 After that you can ask Claude to "make a commit".
 
-::: details Example: what else you can ask Claude to do
-* Write a Telegram bot, a script or a small website and run it.
-* Find and fix a bug in the code.
-* Go through logs and explain what broke. Copy the file you need into the project folder.
-* Write tests and documentation.
-* Prepare or translate texts in files.
-
-These are only examples. You can ask for anything of your own: just describe in plain words what you need.
-:::
+**Exit Claude Code before step 5:** type `/exit` in the input field and press Enter. The next commands go into the normal server prompt (`$`), not into Claude.
 
 ## Step 5. Leave Claude working without you {#tmux}
 
@@ -424,6 +424,8 @@ tmux new -s claude</span>
 <span class="k"># you are back inside and Claude keeps working</span></pre></div>
 
 Auto is better for working without you. It rarely asks, but it can also pause if the check blocks several actions in a row. A `tmux` session does not survive a server reboot, but you can resume the conversation with `claude --continue` from the same folder.
+
+**A bot or website needs autostart.** It will not come back on its own after a server reboot. Ask Claude: "set up autostart for this project with crontab (@reboot)". No administrator rights are needed for this.
 
 ## Congratulations! Your AI agent runs on your VPS {#done}
 
@@ -497,7 +499,7 @@ Cascade gives your server **two new addresses** from different subnets:
 
 The server, your projects and `tmux` sessions stay where they are. Your account shows both addresses and the SSH port after payment.
 
-<div class="cc-vs"><div class="cc-vs-col n"><div class="cc-vs-h"><span>🧳</span>Moving to a new server</div><ul><li>Buy a second server</li><li>Install Claude Code again</li><li>Move your projects and tmux sessions</li><li>Set up the VPN again</li></ul><div class="cc-vs-price"><b>+ the cost of a server</b><small>for example, Advanced: from $8.45 a month</small></div></div><div class="cc-vs-col y"><div class="cc-vs-h"><span>🚀</span>Cascade</div><ul><li>The same server</li><li>Projects and tmux stay in place</li><li>Two new addresses: VPN (UDP) and SSH (TCP)</li><li>Addresses and the SSH port in your account</li></ul><div class="cc-vs-price"><a class="cc-vs-buy" href="https://storage.googleapis.com/amnezia/wiki.host?m-path=/en/cascade.html" target="_blank" rel="noopener"><span>Connect for</span><b>$2 a month →</b></a><small>instead of paying for a second server</small></div></div></div>
+<div class="cc-vs"><div class="cc-vs-col n"><div class="cc-vs-h"><span>🧳</span>Moving to a new server</div><ul><li>Buy a second server</li><li>Install Claude Code again</li><li>Move your projects and start the sessions again</li><li>Set up the VPN again</li></ul><div class="cc-vs-price"><b>+ the cost of a server</b><small>for example, Advanced: from $8.45 a month</small></div></div><div class="cc-vs-col y"><div class="cc-vs-h"><span>🚀</span>Cascade</div><ul><li>The same server</li><li>Projects and tmux stay in place</li><li>Two new addresses: VPN (UDP) and SSH (TCP)</li><li>Addresses and the SSH port in your account</li></ul><div class="cc-vs-price"><a class="cc-vs-buy" href="https://storage.googleapis.com/amnezia/wiki.host?m-path=/en/cascade.html" target="_blank" rel="noopener"><span>Connect for</span><b>$2 a month →</b></a><small>instead of paying for a second server</small></div></div></div>
 <div class="cc-vs-need"><span class="t">You need</span><span>A server at Amnezia Cloud Hosting</span><span>AmneziaVPN 5.1.1.10 or later</span><span>AmneziaWG 3.1 (recommended)</span></div>
 <div class="cc-vs-note">⚠️ VPN keys issued before Cascade was connected do not work through it: issue new ones.</div>
 
