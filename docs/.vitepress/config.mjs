@@ -228,7 +228,7 @@ const config = defineConfig({
                 badge: 'Новое'
               },
               { text: '⚙️ Генератор параметров AmneziaWG', link: '/awg-generator', homeText: '⚙️ Генератор параметров AmneziaWG — своя маскировка за минуту', badge: 'Новое' },
-              { text: '🌍 Виртуальные локации', link: '/virtual-location', homeText: '🌍 Виртуальные локации: IP другой страны на вашем сервере', badge: 'Новое' }
+              { text: '🧠 Claude Code и свой VPN на одном VPS', link: '/claude-code', homeText: '🧠 Claude Code и свой VPN на одном VPS', badge: 'Новое' }
             ]
           },
           {
@@ -430,6 +430,24 @@ const config = defineConfig({
               { text: '🔌 SOCKS5-прокси', link: '/socks5-proxy-server' },
               { text: '🌐 AmneziaDNS на сервере', link: '/change-dns' },
               { text: '📁 Файловое хранилище SFTP', link: '/sftp' },
+              {
+                text: '🧠 Claude Code и VPN на одном VPS',
+                link: '/claude-code',
+                collapsed: true,
+                items: [
+                  { text: 'Что вы получите', link: '/claude-code#why' },
+                  { text: 'Почему так безопаснее', link: '/claude-code#safer' },
+                  { text: 'Какой тариф выбрать', link: '/claude-code#plan' },
+                  { text: 'Что подготовить', link: '/claude-code#prepare' },
+                  { text: 'Подключение по SSH', link: '/claude-code#ssh' },
+                  { text: 'Установка', link: '/claude-code#install' },
+                  { text: 'Вход в аккаунт', link: '/claude-code#login' },
+                  { text: 'Работа в фоне: tmux', link: '/claude-code#tmux' },
+                  { text: 'Свой VPN и Каскад', link: '/claude-code#vpn' },
+                  { text: 'Правила безопасности', link: '/claude-code#safety' },
+                  { text: 'Если что-то не работает', link: '/claude-code#troubleshooting' }
+                ]
+              },
               { text: '🧅 Сайт в сети Tor', link: '/create-tor-website' }
             ]
           },
@@ -614,7 +632,7 @@ const config = defineConfig({
                 badge: 'New'
               },
               { text: '⚙️ AmneziaWG parameter generator', link: '/en/awg-generator', homeText: '⚙️ AmneziaWG parameter generator — your own masking in a minute', badge: 'New' },
-              { text: '🌍 Virtual locations', link: '/en/virtual-location', homeText: '🌍 Virtual locations: an IP from another country on your server', badge: 'New' }
+              { text: '🧠 Claude Code and your VPN on one VPS', link: '/en/claude-code', homeText: '🧠 Claude Code and your VPN on one VPS', badge: 'New' }
             ]
           },
           {
@@ -814,6 +832,24 @@ const config = defineConfig({
               { text: '🔌 Set up a SOCKS5 proxy', link: '/en/socks5-proxy-server' },
               { text: '🌐 Set up AmneziaDNS', link: '/en/change-dns' },
               { text: '📁 Set up SFTP file storage', link: '/en/sftp' },
+              {
+                text: '🧠 Claude Code and VPN on one VPS',
+                link: '/en/claude-code',
+                collapsed: true,
+                items: [
+                  { text: 'What you get', link: '/en/claude-code#why' },
+                  { text: 'Why this is safer', link: '/en/claude-code#safer' },
+                  { text: 'Which plan to choose', link: '/en/claude-code#plan' },
+                  { text: 'What to prepare', link: '/en/claude-code#prepare' },
+                  { text: 'Connecting over SSH', link: '/en/claude-code#ssh' },
+                  { text: 'Installation', link: '/en/claude-code#install' },
+                  { text: 'Signing in', link: '/en/claude-code#login' },
+                  { text: 'Background work: tmux', link: '/en/claude-code#tmux' },
+                  { text: 'Your own VPN and Cascade', link: '/en/claude-code#vpn' },
+                  { text: 'Security rules', link: '/en/claude-code#safety' },
+                  { text: 'If something does not work', link: '/en/claude-code#troubleshooting' }
+                ]
+              },
               { text: '🧅 Host a site on Tor', link: '/en/create-tor-website' }
             ]
           },
@@ -967,7 +1003,7 @@ const SECTION_DEFS = {
   vpn: { nav: 'vpn', groups: [['protocols', ['protocols', 'install-configure-protocols', 'awg-parameters', 'amneziawg-tuning', 'awg-generator', 'xray-tuning', 'self-sni', 'cascade']]] },
   server: { nav: null, groups: [
     ['manage', ['server-management', 'security', 'update-server', 'reinstall', 'geolocation', 'virtual-location']],
-    ['services', ['socks5-proxy-server', 'change-dns', 'sftp', 'create-tor-website']]
+    ['services', ['socks5-proxy-server', 'change-dns', 'sftp', 'claude-code', 'create-tor-website']]
   ] },
   help: { nav: 'help', groups: [
     ['broken', ['vpn-troubleshooting', 'connection-error', 'no-internet', 'ping', 'awg-to-xray', 'mobile-restrictions', 'ios-app-store', 'error-20x', 'error-30x', 'broken-state']],
@@ -1098,7 +1134,7 @@ function applySections(themeConfig, lang) {
     { text: L.groups.start, home: 'column', homeIcon: '🚀', homeLead: L.startLead, items: flat(g('start', 'start').items), homeSub: { text: L.groups.special, items: flat(g('start', 'special').items) } },
     { ...fail, items: flat(g('help', 'broken').items) },
     { text: L.vpnColumn.text, home: 'column', homeIcon: '🛡️', homeLead: L.vpnColumn.lead, items: flat(g('vpn', 'protocols').items) },
-    { text: L.tiles.server, items: flat(pick('server', 'manage', ['update-server', 'security', 'reinstall', 'geolocation', 'virtual-location'])) },
+    { text: L.tiles.server, items: flat([...pick('server', 'manage', ['update-server']), ...pick('server', 'services', ['claude-code']), ...pick('server', 'manage', ['security', 'reinstall', 'geolocation', 'virtual-location'])]) },
     { text: L.tiles.ref, items: flat(g('ref', 'ref').items) },
     { text: L.tiles.billing, items: flat(g('billing', 'billing').items) }
   ]
