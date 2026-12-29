@@ -24,7 +24,11 @@ onUnmounted(() => stop && stop())
 
 # 🧠 Claude Code and your own VPN on one VPS: step-by-step setup
 
-Claude Code is an AI agent from Anthropic that writes code, runs commands and checks the result. Installed on a VPS, it can keep working on a task while your laptop is closed, and your personal VPN fits on the same server. In this guide we will choose a plan, create a separate user without administrator rights, install Claude Code and start a first project. You need no Linux experience: every command can be copied. You will need a server with at least 4 GB of memory and paid access to Claude; setup takes about 20 minutes.
+Claude Code is an AI agent from Anthropic that writes code, runs commands and checks the result. Installed on a VPS, it can keep working on a task while your laptop is closed, and your personal VPN fits on the same server.
+
+In this guide we will choose a plan, create a separate user without administrator rights, install Claude Code and start a first project.
+
+You need no Linux experience: every command can be copied. You will need a server with at least 4 GB of memory and paid access to Claude; setup takes about 20 minutes.
 
 <div class="cc-wrap">
 <section class="cc-hero" id="hero" aria-label="Claude Code and VPN on one server">
