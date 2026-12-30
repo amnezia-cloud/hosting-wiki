@@ -32,6 +32,56 @@ export const STORIES = {
     ]
   },
   {
+    "id": "claude",
+    "title": "Claude Code и свой VPN на одном сервере",
+    "who": "Claude Code",
+    "emoji": "🧠",
+    "grad": "c1",
+    "time": "1:00",
+    "slides": [
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🧠</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Claude Code и свой VPN на одном сервере</h2>\n        <p class=\"rise d3\">ИИ-агент работает на вашем VPS, даже когда ноутбук закрыт.</p>"
+      ],
+      [
+        "bg2",
+        "<div class=\"k rise\">Почему не на ноутбуке</div>\n        <h2 class=\"rise d1\">Агента страшно пускать к своим файлам</h2>\n        <p class=\"rise d2\">Claude Code запускает настоящие команды, поэтому важно, где он работает.</p>\n        <div class=\"grow\">\n          <div class=\"signs rise d3\">\n            <div>💻 Рядом личные фото, документы и пароли</div>\n            <div>🔓 С правами администратора одна ошибка ломает всю систему</div>\n            <div>🌍 С ПК легко поймать верификацию (KYC) или бан от Anthropic за случайную смену IP</div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg3",
+        "<div class=\"k rise\">Решение</div>\n        <h2 class=\"rise d1\">Вынесите агента на свой сервер</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>Работает без вас</b><span>закройте ноутбук, задача идёт на сервере</span></div>\n            <div class=\"rise d2\"><b>Свой VPN рядом</b><span>тот же сервер, отдельный ключ на каждое устройство</span></div>\n            <div class=\"rise d3\"><b>Не видит ваш ПК</b><span>агент работает на VPS, а не на компьютере</span></div>\n            <div class=\"rise d4\"><b>Доступ у вас</b><span>сервером и ключами управляете вы</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "c4bg",
+        "<div class=\"k rise\">Тариф</div>\n        <h2 class=\"rise d1\">Нужно от 4 ГБ памяти</h2>\n        <div class=\"grow\">\n          <div class=\"plans rise d2\">\n            <div><span class=\"pn\">Advanced</span><span class=\"pu\">2 vCPU · 40 ГБ SSD</span><span class=\"pp2\">4 ГБ</span><small>Минимум для Claude Code: скрипты, боты, небольшие сайты</small></div>\n            <div class=\"hl\"><span class=\"pn\">Pro Plus <em>рекомендуем</em></span><span class=\"pu\">4 vCPU · 80 ГБ SSD</span><span class=\"pp2\">8 ГБ</span><small>Запас под базу данных, тесты и VPN для команды</small></div>\n          </div>\n        </div>\n        <p class=\"rise d3\" style=\"font-size:13px\">Start и Basic подходят только для VPN: им не хватает памяти для Claude Code.</p>"
+      ],
+      [
+        "bg4",
+        "<div class=\"k rise\">Что подготовить</div>\n        <h2 class=\"rise d1\">Три вещи и около 20 минут</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>Сервер от 4 ГБ</b><span>Ubuntu, тариф Advanced и выше</span></div>\n            <div class=\"rise d2\"><b>Доступ к Claude</b><span>платная подписка или Claude Console</span></div>\n            <div class=\"rise d3\"><b>Терминал и браузер</b><span>браузер нужен один раз, для входа</span></div>\n            <div class=\"rise d4\"><b>Linux знать не нужно</b><span>все команды можно скопировать</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span>3</span><span>4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Подключитесь и создайте пользователя</h2>\n        <p class=\"rise d2\">Агент работает не под <b>root</b>, а под обычным пользователем: ошибка не сломает сервер и VPN.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div><span class=\"ok\">$</span> ssh root@IP_СЕРВЕРА</div><div><span class=\"ok\">#</span> apt update &amp;&amp; apt upgrade -y</div><div><span class=\"ok\">#</span> adduser dev</div><div><span class=\"ok\">$</span> ssh dev@IP_СЕРВЕРА<span class=\"cur\"></span></div></div>\n        </div>\n        <p class=\"rise d4\" style=\"font-size:13px\">Не давайте этому пользователю права sudo.</p>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span>4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Установите Claude Code и войдите</h2>\n        <p class=\"rise d2\">Браузера на сервере нет: ссылку для входа откроете на своём компьютере, а код вставите в терминал.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div style=\"white-space:normal;word-break:break-all\"><span class=\"ok\">$</span> curl -fsSL https://claude.ai/install.sh | bash</div><div class=\"ok\">✔ Claude Code successfully installed!</div><div><span class=\"ok\">$</span> claude</div><div class=\"ok\">Login successful<span class=\"cur\"></span></div></div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span class=\"on\">4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Запустите первый проект</h2>\n        <p class=\"rise d2\">Создайте папку проекта, запустите <b>claude</b> и напишите задачу обычными словами.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div style=\"white-space:normal;word-break:break-all\"><span class=\"ok\">$</span> mkdir -p ~/projects/hello &amp;&amp; cd ~/projects/hello</div><div><span class=\"ok\">$</span> git init</div><div><span class=\"ok\">$</span> claude</div><div style=\"white-space:normal\"><span class=\"ok\">&gt;</span> Напиши скрипт на bash: свободное место на диске и загрузка памяти. Запусти и покажи результат<span class=\"cur\"></span></div></div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span class=\"on\">4</span><span class=\"on\">5</span></div>\n        <h2 class=\"rise d1\">Оставьте агента работать без вас</h2>\n        <p class=\"rise d2\">Если закрыть терминал, Claude остановится. Запускайте его внутри <b>tmux</b>.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div><span class=\"ok\">$</span> tmux new -s claude</div><div><span class=\"ok\">$</span> claude</div><div># Ctrl + B, затем D — можно закрыть терминал</div><div><span class=\"ok\">$</span> tmux attach -t claude<span class=\"cur\"></span></div></div>\n        </div>\n        <p class=\"rise d4\" style=\"font-size:13px\">Вернуться к задаче можно с любого компьютера.</p>"
+      ],
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🧠</div></div>\n        <div class=\"k rise d1\">Готово</div>\n        <h2 class=\"rise d2\">Агент и VPN на одном сервере</h2>\n        <p class=\"rise d3\" style=\"margin-bottom:18px\">VPN ставится на тот же сервер приложением AmneziaVPN, без командной строки. Все команды и скриншоты — в статье.</p>\n        <div class=\"cta rise d4\">\n          <a class=\"p\" href=\"/claude-code.html\">📖 Читать инструкцию</a>\n          <a class=\"s\" href=\"https://storage.googleapis.com/amnezia/host?m-path=/ru#tariffs\" target=\"_blank\" rel=\"noreferrer\">Выбрать тариф →</a>\n        </div>\n        <button class=\"replay\" type=\"button\" data-next-story>Следующая история →</button>"
+      ]
+    ]
+  },
+  {
     "id": "pay",
     "title": "Как оплатить хостинг",
     "who": "Оплата",
@@ -292,6 +342,56 @@ export const STORIES = {
       [
         "bg4",
         "<style>.nysn{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.nysn i{position:absolute;top:-24px;font-style:normal;color:#eaf8ff;opacity:.85;animation:nyfall linear infinite}@keyframes nyfall{0%{transform:translate(0,-20px) rotate(0)}50%{transform:translate(18px,45vh) rotate(180deg)}100%{transform:translate(-8px,105vh) rotate(360deg)}}@keyframes nybadge{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(-5deg) scale(1.06)}}.nybg{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 32% 24%,#ffe9a8,#ffd166 55%,#d9922b);color:#10202a;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:nybadge 2.6s ease-in-out infinite}.nybg b{font-size:48px;line-height:1}.nybg span{font-size:13px;letter-spacing:.12em;text-transform:uppercase}.nycode{display:inline-block;padding:12px 20px;border:2px dashed #ffd166;border-radius:16px;background:rgba(255,209,102,.12);color:#ffd166;font:800 26px ui-monospace,Menlo,monospace;letter-spacing:.05em}@media (prefers-reduced-motion:reduce){.nysn i,.nybg{animation:none}}</style><div class=\"nysn\" aria-hidden=\"true\"><i style=\"left:11%;font-size:10px;animation-duration:5s;animation-delay:-0s\">❄</i><i style=\"left:48%;font-size:15px;animation-duration:6s;animation-delay:-1.3s\">❄</i><i style=\"left:85%;font-size:20px;animation-duration:7s;animation-delay:-2.6s\">❄</i><i style=\"left:26%;font-size:13px;animation-duration:8s;animation-delay:-3.9000000000000004s\">❄</i><i style=\"left:63%;font-size:18px;animation-duration:9s;animation-delay:-5.2s\">❄</i><i style=\"left:4%;font-size:11px;animation-duration:10s;animation-delay:-0.5s\">❄</i><i style=\"left:41%;font-size:16px;animation-duration:5s;animation-delay:-1.8000000000000007s\">❄</i><i style=\"left:78%;font-size:21px;animation-duration:6s;animation-delay:-3.0999999999999996s\">❄</i><i style=\"left:19%;font-size:14px;animation-duration:7s;animation-delay:-4.4s\">❄</i><i style=\"left:56%;font-size:19px;animation-duration:8s;animation-delay:-5.700000000000001s\">❄</i><i style=\"left:93%;font-size:12px;animation-duration:9s;animation-delay:-1s\">❄</i><i style=\"left:34%;font-size:17px;animation-duration:10s;animation-delay:-2.3000000000000007s\">❄</i><i style=\"left:71%;font-size:10px;animation-duration:5s;animation-delay:-3.6000000000000014s\">❄</i><i style=\"left:12%;font-size:15px;animation-duration:6s;animation-delay:-4.900000000000002s\">❄</i><i style=\"left:49%;font-size:20px;animation-duration:7s;animation-delay:-0.1999999999999993s\">❄</i><i style=\"left:86%;font-size:13px;animation-duration:8s;animation-delay:-1.5s\">❄</i></div><div class=\"grow\"><div class=\"big rise\">🎁</div></div>\n        <div class=\"k rise d1\">Happy holidays!</div>\n        <h2 class=\"rise d2\">20% off plans from Pro to Ultra</h2>\n        <p class=\"rise d3\" style=\"margin-bottom:18px\">Pro · Pro Plus · Power · Max · Ultra. Promo code HAPPYNEWCLOUD.</p>\n        <div class=\"cta rise d4\">\n          <a class=\"p\" href=\"https://storage.googleapis.com/amnezia/host?m-path=/en#tariffs\" target=\"_blank\" rel=\"noreferrer\">View plans →</a>\n          <a class=\"s\" href=\"/en/choose-plan.html\">📖 Which plan to choose</a>\n        </div>\n        <button class=\"replay\" type=\"button\" data-next-story>Watch again</button>"
+      ]
+    ]
+  },
+  {
+    "id": "claude",
+    "title": "Claude Code and your own VPN on one server",
+    "who": "Claude Code",
+    "emoji": "🧠",
+    "grad": "c1",
+    "time": "1:00",
+    "slides": [
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🧠</div></div>\n        <div class=\"k rise d1\">Amnezia Cloud Hosting</div>\n        <h2 class=\"rise d2\">Claude Code and your own VPN on one server</h2>\n        <p class=\"rise d3\">The AI agent works on your VPS even when your laptop is closed.</p>"
+      ],
+      [
+        "bg2",
+        "<div class=\"k rise\">Why not on a laptop</div>\n        <h2 class=\"rise d1\">Letting an agent near your files is scary</h2>\n        <p class=\"rise d2\">Claude Code runs real commands, so it matters where it works.</p>\n        <div class=\"grow\">\n          <div class=\"signs rise d3\">\n            <div>💻 Personal photos, documents and passwords are next to it</div>\n            <div>🔓 With administrator rights, one mistake breaks the whole system</div>\n            <div>🌍 On a PC an accidental IP change can trigger verification (KYC) or a ban from Anthropic</div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg3",
+        "<div class=\"k rise\">The solution</div>\n        <h2 class=\"rise d1\">Move the agent to your own server</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>Works without you</b><span>close the laptop, the task keeps running on the server</span></div>\n            <div class=\"rise d2\"><b>Your VPN alongside</b><span>the same server, a separate key for each device</span></div>\n            <div class=\"rise d3\"><b>Cannot see your PC</b><span>the agent runs on the VPS, not on your computer</span></div>\n            <div class=\"rise d4\"><b>You hold the keys</b><span>you control the server and the keys</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "c4bg",
+        "<div class=\"k rise\">Plan</div>\n        <h2 class=\"rise d1\">You need 4 GB of memory or more</h2>\n        <div class=\"grow\">\n          <div class=\"plans rise d2\">\n            <div><span class=\"pn\">Advanced</span><span class=\"pu\">2 vCPU · 40 GB SSD</span><span class=\"pp2\">4 GB</span><small>The minimum for Claude Code: scripts, bots, small sites</small></div>\n            <div class=\"hl\"><span class=\"pn\">Pro Plus <em>recommended</em></span><span class=\"pu\">4 vCPU · 80 GB SSD</span><span class=\"pp2\">8 GB</span><small>Headroom for a database, tests and a VPN for a team</small></div>\n          </div>\n        </div>\n        <p class=\"rise d3\" style=\"font-size:13px\">Start and Basic are for a VPN only: they do not have enough memory for Claude Code.</p>"
+      ],
+      [
+        "bg4",
+        "<div class=\"k rise\">What to prepare</div>\n        <h2 class=\"rise d1\">Three things and about 20 minutes</h2>\n        <div class=\"grow\">\n          <div class=\"tiles\">\n            <div class=\"rise d1\"><b>A server with 4 GB+</b><span>Ubuntu, the Advanced plan or higher</span></div>\n            <div class=\"rise d2\"><b>Claude access</b><span>a paid subscription or Claude Console</span></div>\n            <div class=\"rise d3\"><b>A terminal and a browser</b><span>the browser is needed once, to sign in</span></div>\n            <div class=\"rise d4\"><b>No Linux skills needed</b><span>you can copy every command</span></div>\n          </div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span>3</span><span>4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Connect and create a user</h2>\n        <p class=\"rise d2\">The agent runs not as <b>root</b> but as a regular user, so a mistake will not break the server or the VPN.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div><span class=\"ok\">$</span> ssh root@SERVER_IP</div><div><span class=\"ok\">#</span> apt update &amp;&amp; apt upgrade -y</div><div><span class=\"ok\">#</span> adduser dev</div><div><span class=\"ok\">$</span> ssh dev@SERVER_IP<span class=\"cur\"></span></div></div>\n        </div>\n        <p class=\"rise d4\" style=\"font-size:13px\">Do not give this user sudo rights.</p>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span>4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Install Claude Code and sign in</h2>\n        <p class=\"rise d2\">There is no browser on the server: open the sign-in link on your own computer and paste the code into the terminal.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div style=\"white-space:normal;word-break:break-all\"><span class=\"ok\">$</span> curl -fsSL https://claude.ai/install.sh | bash</div><div class=\"ok\">✔ Claude Code successfully installed!</div><div><span class=\"ok\">$</span> claude</div><div class=\"ok\">Login successful<span class=\"cur\"></span></div></div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span class=\"on\">4</span><span>5</span></div>\n        <h2 class=\"rise d1\">Start your first project</h2>\n        <p class=\"rise d2\">Create a project folder, run <b>claude</b> and describe the task in plain words.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div style=\"white-space:normal;word-break:break-all\"><span class=\"ok\">$</span> mkdir -p ~/projects/hello &amp;&amp; cd ~/projects/hello</div><div><span class=\"ok\">$</span> git init</div><div><span class=\"ok\">$</span> claude</div><div style=\"white-space:normal\"><span class=\"ok\">&gt;</span> Write a bash script that shows free disk space and memory load. Run it and show the result<span class=\"cur\"></span></div></div>\n        </div>"
+      ],
+      [
+        "bg5",
+        "<div class=\"steps rise\"><span class=\"on\">1</span><span class=\"on\">2</span><span class=\"on\">3</span><span class=\"on\">4</span><span class=\"on\">5</span></div>\n        <h2 class=\"rise d1\">Leave the agent working without you</h2>\n        <p class=\"rise d2\">If you close the terminal, Claude stops. Run it inside <b>tmux</b>.</p>\n        <div class=\"grow\">\n          <div class=\"ui term rise d3\"><div><span class=\"ok\">$</span> tmux new -s claude</div><div><span class=\"ok\">$</span> claude</div><div># Ctrl + B, then D: you can close the terminal</div><div><span class=\"ok\">$</span> tmux attach -t claude<span class=\"cur\"></span></div></div>\n        </div>\n        <p class=\"rise d4\" style=\"font-size:13px\">You can get back to the task from any computer.</p>"
+      ],
+      [
+        "bg1",
+        "<div class=\"grow\"><div class=\"big rise\">🧠</div></div>\n        <div class=\"k rise d1\">Done</div>\n        <h2 class=\"rise d2\">The agent and your VPN on one server</h2>\n        <p class=\"rise d3\" style=\"margin-bottom:18px\">The VPN goes onto the same server with the AmneziaVPN app, no command line needed. All commands and screenshots are in the article.</p>\n        <div class=\"cta rise d4\">\n          <a class=\"p\" href=\"/en/claude-code.html\">📖 Read the guide</a>\n          <a class=\"s\" href=\"https://storage.googleapis.com/amnezia/host?m-path=/en#tariffs\" target=\"_blank\" rel=\"noreferrer\">Choose a plan →</a>\n        </div>\n        <button class=\"replay\" type=\"button\" data-next-story>Next story →</button>"
       ]
     ]
   },
